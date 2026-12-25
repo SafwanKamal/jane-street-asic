@@ -1,0 +1,22 @@
+{
+  "scope": "Nexys 4 DDR sensor fixture only, compact agg12a SPI. Built, not programmed; no board or external pad measurements.",
+  "part": "xc7a100tcsg324-1",
+  "clock_MHz": 50,
+  "tool": "Vivado 2026.2",
+  "config": "Reopened routed checkpoint with CFGBVS VCCO and CONFIG_VOLTAGE 3.3 per board, rechecked and regenerated bitstream.",
+  "setup_ns": 0.827,
+  "hold_ns": 0.024,
+  "LUT": 7012,
+  "FF": 3552,
+  "routing_errors": 0,
+  "drc": 0,
+  "sha256": {
+    "v1/inputs.sha256": "8ffc995fa3b4e67351a62bcb7883e7b34362d7f409e3839b2e1c8fa1de54534f",
+    "v1/build/utilization.rpt": "9052ff901a3793f5957dbbd8e5972c9346ff202ff90d29358631dc662788c009",
+    "recheck/sensors.bit": "2716938944908eda4769f9a51141afc827695195e18bb874fcd34ad5c661b32c",
+    "recheck/sensors.dcp": "0d0696655646d48864781816af3262efdc5d2b726235769de5ee958ff827c682",
+    "recheck/drc.rpt": "d0f6a856e36c99716adf87dd487c5ef0e8e4f483cfba23eaf77cb1b55f18820e",
+    "recheck/route.rpt": "6e97ee45354fc7c70225e6a0b4c77b4a126526345ecfc34177adb59db23ae097",
+    "recheck/timing.rpt": "c1345b47cba1eb06e69d70f3d672d6a628a614820c43d1438fdba2ec1f6a8aec"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scope": "Integrated agg14a digital clocked-profile RTL only, registered pad model. Same controls for both peer benches; no physical timing.",
+  "sources": {
+    "agg_link.v": "3316316ec9a8afdf5dfc7b59bee10f913ce5d2556cbe5ae8060159f0f12c7e6d",
+    "neon_profile_tb.v": "b5c1dca54175e638d5af473d48b4ff28b40465312e713b13efa653e42697acc8",
+    "phase_tb.v": "d14d3b7a89d18872b98df1141a3c960e3c38d293f912d72f694a3fe8429a1790"
+  },
+  "neon_boundary_cases": 115,
+  "opus_random_frames": 5600,
+  "opus_seeds": {
+    "1": {
+      "clean": 1014,
+      "overflow": 386,
+      "direction-changes": 1518,
+      "release": 520,
+      "take": 534,
+      "rejections": 85
+    },
+    "2": {
+      "clean": 1034,
+      "overflow": 366,
+      "direction-changes": 1432,
+      "release": 520,
+      "take": 478,
+      "rejections": 85
+    },
+    "3": {
+      "seed": 364465054,
+      "clean": 1046,
+      "overflow": 354,
+      "direction-changes": 1510,
+      "release": 554,
+      "take": 524,
+      "rejections": 97
+    },
+    "4": {
+      "seed": 82490327,
+      "clean": 1074,
+      "overflow": 326,
+      "direction-changes": 1530,
+      "release": 480,
+      "take": 528,
+      "rejections": 91
+    }
+  }
+}

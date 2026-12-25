@@ -1,0 +1,50 @@
+{
+  "gds_sha256": "be6bf63661d5d091521c0ddc1e0e85a583a7a31c447f4183e2d9bb61062ddaa8",
+  "sram_sha256": "763ddd53d812e0400c2cb89af192a0000d7b3f27e049de93aef41a2be9b547c6",
+  "rules_sha256": "58f1c6506792ed8f6f9a4646cc5cd04ece9e7d93d427293ae9214fe92e3d63d0",
+  "reference_sha256": "9f11397db40b5e81a6c5e61c0cc8168dfbade4bf103eed0ff54a9eff46fef2cc",
+  "sram_polygon_xor": 0,
+  "instances": 6,
+  "per_sram": [
+    {
+      "magic": "N-diffusion overlap of N-diffusion contact < 14 (Cnt.c)",
+      "klayout": "Cnt_c_digibnd",
+      "minimum_nm": 50,
+      "measured_nm": 60,
+      "count": 12
+    },
+    {
+      "magic": "N-diffusion overlap of contact in SRAM < 4 (Cnt.c SRAM exception)",
+      "klayout": "Cnt_c_sram",
+      "minimum_nm": 6,
+      "measured_nm": 10,
+      "count": 20
+    }
+  ],
+  "actual_sha256": "42f7a03a111b024f02adab7ec97ecb943ba08075ca64293c5446100850edec12",
+  "full_chip_markers": 219,
+  "reference_markers": 192,
+  "exact_rectangle_match": false,
+  "new_rectangles": 50,
+  "missing_rectangles": 23,
+  "geometry_differences": {
+    "N-diffusion overlap of N-diffusion contact < 14 (Cnt.c)": {
+      "new_nm2": 0,
+      "missing_nm2": 0
+    },
+    "N-diffusion overlap of contact in SRAM < 4 (Cnt.c SRAM exception)": {
+      "new_nm2": 0,
+      "missing_nm2": 0
+    }
+  },
+  "verified_partition": {
+    "exact": 169,
+    "split_parents": 23,
+    "pieces": 50,
+    "parents_by_piece_count": {
+      "2": 20,
+      "3": 2,
+      "4": 1
+    }
+  }
+}

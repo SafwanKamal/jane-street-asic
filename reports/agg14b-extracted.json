@@ -1,0 +1,58 @@
+{
+  "scope": "agg14b, six-pitch SRAM stagger, reset-only buffer rebuild; steps 58 and 59. Nominal SPEF across three PVT corners. Not full signoff, a gate simulation or a board result.",
+  "clock_period_ns": 20,
+  "sram_count": 6,
+  "standard_cell_utilization": 0.595381,
+  "synthesis_sha256": "23a4cf2b85947159cfdf59f93993eaaef100c1fbaa4bba3629109b657d4d38eb",
+  "netlist_sha256": "0151a93851d9afe14cea4c4b4afb7d973a0ab19251f7fc379f142ccebb70c209",
+  "spef_sha256": "a73aa6467f330133bd464202eb79fc861ef09a69ccfea3b371456d20d0e2e3af",
+  "sta_state_sha256": "5746e86eb804351be76523c725711f1d7a337b49bd2ff83cb1c15ad52afe52a9",
+  "corners": {
+    "nom_fast_1p32V_m40C": {
+      "timing__setup__ws": 3.932958958717355,
+      "timing__hold__ws": 0.10808143574933783,
+      "timing__setup__tns": 0,
+      "timing__hold__tns": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_fanout_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "checks_sha256": "cb609dfa289692dae3754e388ea5ddeb12bb94bbaf0a1fd31f6abd00ce37ea70"
+    },
+    "nom_slow_1p08V_125C": {
+      "timing__setup__ws": 1.6680506337208716,
+      "timing__hold__ws": 0.6120049085181754,
+      "timing__setup__tns": 0,
+      "timing__hold__tns": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_fanout_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "checks_sha256": "941fedb00ea5fb63f79ae9eb695ced67e12427bb325a347346ea829159d98369"
+    },
+    "nom_typ_1p20V_25C": {
+      "timing__setup__ws": 3.1130103820288637,
+      "timing__hold__ws": 0.29173830843528603,
+      "timing__setup__tns": 0,
+      "timing__hold__tns": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_fanout_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "checks_sha256": "63287a3216c043afdbcd54b6d39461a5cfcc07c85e5791d41062e0a07d26c711"
+    }
+  },
+  "checks": {
+    "route__drc_errors": 0,
+    "route__antenna_violation__count": 0,
+    "design__critical_disconnected_pin__count": 0
+  },
+  "noncritical_disconnected_pins": [
+    "ena"
+  ],
+  "power": {
+    "inherited_step21_flags": 348,
+    "connected_step59": [
+      "VPWR",
+      "VGND"
+    ],
+    "log_sha256": "1b6455c73c624f1d480c8619a247f52b2e9139da6741b52484183b7353d307bb"
+  }
+}

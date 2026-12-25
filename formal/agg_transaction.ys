@@ -1,0 +1,14 @@
+# Prove the slot's arbitration and pin safety with arbitrary endpoint replies.
+# Removing the cores overapproximates all of their outputs; this is not a
+# proof of the protocol timing or of the bytes received by the peers.
+read_verilog -formal -DAGG_TRANSACTION_FORMAL src/agg_transaction.v
+proc
+delete t:agg_link t:agg_steps
+expose -input agg_transaction/elapsed agg_transaction/link_stb agg_transaction/link_busy agg_transaction/link_done agg_transaction/link_error agg_transaction/dout agg_transaction/oe agg_transaction/cs agg_transaction/sck agg_transaction/scl_low agg_transaction/sda_low agg_transaction/link_tx agg_transaction/link_pos agg_transaction/link_rx agg_transaction/step_busy agg_transaction/step_done agg_transaction/step_emit agg_transaction/step_drive agg_transaction/step_select agg_transaction/select_low agg_transaction/step_data agg_transaction/step_oe agg_transaction/step_error agg_transaction/step_addr agg_transaction/step_rx agg_transaction/call_link
+delete -output agg_transaction/rdata agg_transaction/payload
+opt -full
+memory_map
+async2sync
+chformal -lower
+opt_clean -purge
+sat -verify -prove-asserts -tempinduct -maxsteps 8 -set-at 1 rst_n 0 -show-ports

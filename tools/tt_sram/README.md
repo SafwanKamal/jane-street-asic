@@ -1,0 +1,1 @@
+These four files come from the [Tiny Tapeout SRAM example](https://github.com/TinyTapeout/ttihp-cmos5l-sram-example/tree/15ac9bc8560384d1ca7b24e5df0b7b82357d98db) under the included Apache 2.0 license. The original path of `pdn_cfg.tcl` is `src/pdn_cfg.tcl`. The competition flow stages them in its isolated Linux directory.

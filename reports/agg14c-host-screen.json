@@ -1,0 +1,51 @@
+{
+  "scope": "First global route of host-bus screen. Staged development recipe matched through placement repair only. Not signoff.",
+  "screen": {
+    "netlist_sha256": "23a4cf2b85947159cfdf59f93993eaaef100c1fbaa4bba3629109b657d4d38eb",
+    "report_sha256": "fadad51ff029bf23189a832389ee532da22498c570571a63d0b8b23438029c3e",
+    "odb_sha256": "fdd8b1846ada1e6360cfafaf90118d123616d2b28dd1275f9f06a28180aa933a",
+    "extra_iterations": 12,
+    "clock_ndr_disabled": [],
+    "wire_um": 3009513,
+    "layers": {
+      "Metal2": {
+        "capacity": 224462,
+        "demand": 112561,
+        "overflow": 0
+      },
+      "Metal3": {
+        "capacity": 284015,
+        "demand": 195756,
+        "overflow": 0
+      },
+      "Metal4": {
+        "capacity": 209656,
+        "demand": 11500,
+        "overflow": 0
+      },
+      "Total": {
+        "capacity": 718133,
+        "demand": 319817,
+        "overflow": 0
+      }
+    },
+    "post_cts_typical_only": {
+      "setup_ns": 3.55126,
+      "hold_ns": 0.245032,
+      "cell_area_um2": 567310
+    }
+  },
+  "matched_def_sha256": "418a23de5ed72fc6273623306ecb5727f9931df9cd1cc5b611e5113d92677f07",
+  "staged_hook_sha256": "bdbda5582305ef41ee9f1494a8f351d5c42033192f602a906056d8c37349ef37",
+  "selected_buffers": 514,
+  "contracted_signal_nets": 33793,
+  "buffer_count_delta_vs_wide6": -45,
+  "wire_saving_percent": {
+    "agg14a": 16.831,
+    "wide6": 1.904
+  },
+  "grid_columns": [
+    "VPWR has 57 continuous Metal4 columns",
+    "VGND has 55 continuous Metal4 columns"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "scope": "agg10c before transaction slot. Extracted post-route step 58, not full signoff.",
+  "nl_sha256": "5d67d19c8e91c409156677108db8495d277a02ab2c7008adf3eaa239dc4de3b4",
+  "state_sha256": "e8b3ef3df2244e684c2c20bc076eff05f37f2b4af67af70439ff80a69906bde6",
+  "clock_ns": 20,
+  "utilization": 0.572576,
+  "corners": {
+    "om_fast_1p32V_m40C": {
+      "setup_ns": 4.470604,
+      "hold_ns": 0.134223,
+      "late_rise_ns": {
+        "P1.DIN[5]": 0.045802,
+        "P1.DIN[6]": 0.050856,
+        "P1.DIN[12]": 0.042715,
+        "P1.DIN[13]": 0.037762,
+        "P1.DIN[14]": 0.038203,
+        "P1.DIN[15]": 0.034926,
+        "P3.DIN[3]": 0.043871,
+        "P3.DIN[5]": 0.047246,
+        "P3.DIN[8]": 0.071396,
+        "P3.DIN[10]": 0.053264,
+        "P3.DIN[11]": 0.044182,
+        "P3.DIN[12]": 0.04937,
+        "P3.DIN[14]": 0.037482
+      }
+    },
+    "om_slow_1p08V_125C": {
+      "setup_ns": 2.142022,
+      "hold_ns": 0.696713,
+      "late_rise_ns": {
+        "P1.DIN[5]": 0.105524,
+        "P1.DIN[6]": 0.114224,
+        "P1.DIN[12]": 0.097714,
+        "P1.DIN[13]": 0.087384,
+        "P1.DIN[14]": 0.088556,
+        "P1.DIN[15]": 0.081091,
+        "P3.DIN[3]": 0.101189,
+        "P3.DIN[5]": 0.108453,
+        "P3.DIN[8]": 0.150162,
+        "P3.DIN[10]": 0.118072,
+        "P3.DIN[11]": 0.101459,
+        "P3.DIN[12]": 0.110351,
+        "P3.DIN[14]": 0.086996
+      }
+    },
+    "om_typ_1p20V_25C": {
+      "setup_ns": 3.878514,
+      "hold_ns": 0.350412,
+      "late_rise_ns": {
+        "P1.DIN[5]": 0.068398,
+        "P1.DIN[6]": 0.074551,
+        "P1.DIN[12]": 0.063412,
+        "P1.DIN[13]": 0.056405,
+        "P1.DIN[14]": 0.057051,
+        "P1.DIN[15]": 0.052176,
+        "P3.DIN[3]": 0.065325,
+        "P3.DIN[5]": 0.070336,
+        "P3.DIN[8]": 0.100828,
+        "P3.DIN[10]": 0.077364,
+        "P3.DIN[11]": 0.065691,
+        "P3.DIN[12]": 0.07216,
+        "P3.DIN[14]": 0.056002
+      }
+    }
+  },
+  "counts": {
+    "design__max_slew_violation__count": 0,
+    "design__max_cap_violation__count": 0,
+    "design__max_fanout_violation__count": 0,
+    "design__critical_disconnected_pin__count": 0,
+    "route__antenna_violation__count": 0,
+    "route__drc_errors": 0
+  }
+}

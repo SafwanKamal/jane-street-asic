@@ -1,0 +1,14 @@
+# Test the actual profile datapath, including protection from carry into
+# the TX cursor during a prolonged clock stretch. Not a full bus proof.
+read_verilog -formal src/agg_link.v
+proc
+expose agg_link/tx_at agg_link/rx_at agg_link/listed agg_link/tx_step agg_link/rx_step agg_link/wide
+read_verilog -formal formal/agg_phase_safety.v
+hierarchy -check -top agg_phase_safety
+proc
+flatten
+opt -full
+async2sync
+chformal -lower
+opt_clean -purge
+sat -verify -prove-asserts -tempinduct -maxsteps 5 -set-at 1 rst_n 0 -show-ports

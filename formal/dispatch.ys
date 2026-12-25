@@ -1,0 +1,8 @@
+# Chunk scheduler and crossbar proof: exclusive pops, lock exclusivity, provenance.
+read_verilog -formal -DDISPATCH_FORMAL src/dispatch.v
+prep -top dispatch -flatten
+async2sync
+chformal -lower
+memory_map
+opt_clean
+sat -verify -prove-asserts -set-assumes -tempinduct -maxsteps 4 -set-at 1 rst_n 0 -show-ports

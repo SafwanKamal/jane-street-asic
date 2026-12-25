@@ -1,0 +1,1509 @@
+{
+  "note": "RTL simulation, not measured silicon. Binary captures in sim_build/agg_matched.",
+  "cases": [
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 1,
+      "outputs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mode": 0,
+      "mode_name": "drr",
+      "bytes_per_input": 320,
+      "payload_bytes": 320,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 320,
+          "sha256": "0c34f800fd8126fd73c6e3a6e6e89301d54065c5ab8b3fd2006dfd78b0dae1ad"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16
+        ],
+        "eligible_mask": 1,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 640000,
+        "first_sck_rise_ns": 2200,
+        "first_wire_byte_ns": 2760,
+        "last_wire_byte_ns": 646260,
+        "wall_ns": 646260,
+        "payload_mbps": 3.961253984464457,
+        "wire_mbps": 15.535542970321542,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 187688,
+        "stop_ns": 728180
+      },
+      "wire_bytes": 1255,
+      "chunks": 187,
+      "lanes": [
+        {
+          "port": 1,
+          "bin": "matched-n1-m0-b320-p1.bin",
+          "wire_bytes": 250,
+          "chunks": 37,
+          "payload_bytes": {
+            "0": 65
+          },
+          "first_byte_ns": 16820,
+          "last_byte_ns": 615600
+        },
+        {
+          "port": 2,
+          "bin": "matched-n1-m0-b320-p2.bin",
+          "wire_bytes": 233,
+          "chunks": 35,
+          "payload_bytes": {
+            "0": 58
+          },
+          "first_byte_ns": 10180,
+          "last_byte_ns": 642940
+        },
+        {
+          "port": 3,
+          "bin": "matched-n1-m0-b320-p3.bin",
+          "wire_bytes": 259,
+          "chunks": 39,
+          "payload_bytes": {
+            "0": 64
+          },
+          "first_byte_ns": 20140,
+          "last_byte_ns": 636300
+        },
+        {
+          "port": 4,
+          "bin": "matched-n1-m0-b320-p4.bin",
+          "wire_bytes": 255,
+          "chunks": 38,
+          "payload_bytes": {
+            "0": 65
+          },
+          "first_byte_ns": 13500,
+          "last_byte_ns": 646260
+        },
+        {
+          "port": 5,
+          "bin": "matched-n1-m0-b320-p5.bin",
+          "wire_bytes": 258,
+          "chunks": 38,
+          "payload_bytes": {
+            "0": 68
+          },
+          "first_byte_ns": 2760,
+          "last_byte_ns": 639620
+        }
+      ],
+      "drops": [
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        320
+      ],
+      "delivered": [
+        320
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 1,
+      "outputs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mode": 0,
+      "mode_name": "drr",
+      "bytes_per_input": 64,
+      "payload_bytes": 64,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 64,
+          "sha256": "c2956c130be7cacbafc966a2ee1a41adf2e18f77fba65c2e349c8880bf53b0f3"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16
+        ],
+        "eligible_mask": 1,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 128000,
+        "first_sck_rise_ns": 2200,
+        "first_wire_byte_ns": 2760,
+        "last_wire_byte_ns": 135200,
+        "wall_ns": 135200,
+        "payload_mbps": 3.78698224852071,
+        "wire_mbps": 15.029585798816568,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 63784,
+        "stop_ns": 217120
+      },
+      "wire_bytes": 254,
+      "chunks": 38,
+      "lanes": [
+        {
+          "port": 1,
+          "bin": "matched-n1-m0-b64-p1.bin",
+          "wire_bytes": 55,
+          "chunks": 8,
+          "payload_bytes": {
+            "0": 15
+          },
+          "first_byte_ns": 16820,
+          "last_byte_ns": 114500
+        },
+        {
+          "port": 2,
+          "bin": "matched-n1-m0-b64-p2.bin",
+          "wire_bytes": 48,
+          "chunks": 7,
+          "payload_bytes": {
+            "0": 13
+          },
+          "first_byte_ns": 10180,
+          "last_byte_ns": 135200
+        },
+        {
+          "port": 3,
+          "bin": "matched-n1-m0-b64-p3.bin",
+          "wire_bytes": 47,
+          "chunks": 7,
+          "payload_bytes": {
+            "0": 12
+          },
+          "first_byte_ns": 20140,
+          "last_byte_ns": 117820
+        },
+        {
+          "port": 4,
+          "bin": "matched-n1-m0-b64-p4.bin",
+          "wire_bytes": 45,
+          "chunks": 7,
+          "payload_bytes": {
+            "0": 10
+          },
+          "first_byte_ns": 13500,
+          "last_byte_ns": 111180
+        },
+        {
+          "port": 5,
+          "bin": "matched-n1-m0-b64-p5.bin",
+          "wire_bytes": 59,
+          "chunks": 9,
+          "payload_bytes": {
+            "0": 14
+          },
+          "first_byte_ns": 2760,
+          "last_byte_ns": 131880
+        }
+      ],
+      "drops": [
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        64
+      ],
+      "delivered": [
+        64
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 1,
+      "outputs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mode": 1,
+      "mode_name": "urgency",
+      "bytes_per_input": 320,
+      "payload_bytes": 320,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 320,
+          "sha256": "0c34f800fd8126fd73c6e3a6e6e89301d54065c5ab8b3fd2006dfd78b0dae1ad"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16
+        ],
+        "eligible_mask": 1,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 640000,
+        "first_sck_rise_ns": 12480,
+        "first_wire_byte_ns": 13040,
+        "last_wire_byte_ns": 672640,
+        "wall_ns": 672640,
+        "payload_mbps": 3.8058991436726926,
+        "wire_mbps": 7.611798287345385,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 187688,
+        "stop_ns": 754560
+      },
+      "wire_bytes": 640,
+      "chunks": 64,
+      "lanes": [
+        {
+          "port": 1,
+          "bin": "matched-n1-m1-b320-p1.bin",
+          "wire_bytes": 144,
+          "chunks": 14,
+          "payload_bytes": {
+            "0": 74
+          },
+          "first_byte_ns": 84860,
+          "last_byte_ns": 647100
+        },
+        {
+          "port": 2,
+          "bin": "matched-n1-m1-b320-p2.bin",
+          "wire_bytes": 136,
+          "chunks": 14,
+          "payload_bytes": {
+            "0": 66
+          },
+          "first_byte_ns": 64340,
+          "last_byte_ns": 659880
+        },
+        {
+          "port": 3,
+          "bin": "matched-n1-m1-b320-p3.bin",
+          "wire_bytes": 131,
+          "chunks": 13,
+          "payload_bytes": {
+            "0": 66
+          },
+          "first_byte_ns": 43820,
+          "last_byte_ns": 605240
+        },
+        {
+          "port": 4,
+          "bin": "matched-n1-m1-b320-p4.bin",
+          "wire_bytes": 133,
+          "chunks": 13,
+          "payload_bytes": {
+            "0": 68
+          },
+          "first_byte_ns": 13040,
+          "last_byte_ns": 584720
+        },
+        {
+          "port": 5,
+          "bin": "matched-n1-m1-b320-p5.bin",
+          "wire_bytes": 96,
+          "chunks": 10,
+          "payload_bytes": {
+            "0": 46
+          },
+          "first_byte_ns": 136160,
+          "last_byte_ns": 672640
+        }
+      ],
+      "drops": [
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        320
+      ],
+      "delivered": [
+        320
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 1,
+      "outputs": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "mode": 1,
+      "mode_name": "urgency",
+      "bytes_per_input": 64,
+      "payload_bytes": 64,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 64,
+          "sha256": "c2956c130be7cacbafc966a2ee1a41adf2e18f77fba65c2e349c8880bf53b0f3"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16
+        ],
+        "eligible_mask": 1,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 128000,
+        "first_sck_rise_ns": 12480,
+        "first_wire_byte_ns": 13040,
+        "last_wire_byte_ns": 158820,
+        "wall_ns": 158820,
+        "payload_mbps": 3.223775343155774,
+        "wire_mbps": 6.749779624732401,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 63784,
+        "stop_ns": 240740
+      },
+      "wire_bytes": 134,
+      "chunks": 14,
+      "lanes": [
+        {
+          "port": 1,
+          "bin": "matched-n1-m1-b64-p1.bin",
+          "wire_bytes": 33,
+          "chunks": 3,
+          "payload_bytes": {
+            "0": 18
+          },
+          "first_byte_ns": 84860,
+          "last_byte_ns": 133280
+        },
+        {
+          "port": 2,
+          "bin": "matched-n1-m1-b64-p2.bin",
+          "wire_bytes": 38,
+          "chunks": 4,
+          "payload_bytes": {
+            "0": 18
+          },
+          "first_byte_ns": 64340,
+          "last_byte_ns": 112760
+        },
+        {
+          "port": 3,
+          "bin": "matched-n1-m1-b64-p3.bin",
+          "wire_bytes": 27,
+          "chunks": 3,
+          "payload_bytes": {
+            "0": 12
+          },
+          "first_byte_ns": 43820,
+          "last_byte_ns": 158820
+        },
+        {
+          "port": 4,
+          "bin": "matched-n1-m1-b64-p4.bin",
+          "wire_bytes": 30,
+          "chunks": 3,
+          "payload_bytes": {
+            "0": 15
+          },
+          "first_byte_ns": 13040,
+          "last_byte_ns": 40940
+        },
+        {
+          "port": 5,
+          "bin": "matched-n1-m1-b64-p5.bin",
+          "wire_bytes": 6,
+          "chunks": 1,
+          "payload_bytes": {
+            "0": 1
+          },
+          "first_byte_ns": 141960,
+          "last_byte_ns": 146060
+        }
+      ],
+      "drops": [
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        64
+      ],
+      "delivered": [
+        64
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 3,
+      "outputs": [
+        3,
+        4,
+        5
+      ],
+      "mode": 0,
+      "mode_name": "drr",
+      "bytes_per_input": 320,
+      "payload_bytes": 960,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 320,
+          "sha256": "0c34f800fd8126fd73c6e3a6e6e89301d54065c5ab8b3fd2006dfd78b0dae1ad"
+        },
+        {
+          "flow": 1,
+          "input_port": 1,
+          "bytes": 320,
+          "sha256": "1961eec43178fa0284cc8447aadd33a71b64900bc6f7cd0254d250e312a21bfb"
+        },
+        {
+          "flow": 2,
+          "input_port": 2,
+          "bytes": 320,
+          "sha256": "9d06aba9ce25781fbb3a51489516b98e99415d3229c13ff060c6fbfeabeee3d4"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16,
+          16,
+          16
+        ],
+        "eligible_mask": 7,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 640000,
+        "first_sck_rise_ns": 2200,
+        "first_wire_byte_ns": 2760,
+        "last_wire_byte_ns": 649800,
+        "wall_ns": 649800,
+        "payload_mbps": 11.819021237303787,
+        "wire_mbps": 29.17820867959372,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 497448,
+        "stop_ns": 731720
+      },
+      "wire_bytes": 2370,
+      "chunks": 282,
+      "lanes": [
+        {
+          "port": 3,
+          "bin": "matched-n3-m0-b320-p3.bin",
+          "wire_bytes": 790,
+          "chunks": 94,
+          "payload_bytes": {
+            "0": 0,
+            "1": 0,
+            "2": 320
+          },
+          "first_byte_ns": 2820,
+          "last_byte_ns": 649800
+        },
+        {
+          "port": 4,
+          "bin": "matched-n3-m0-b320-p4.bin",
+          "wire_bytes": 790,
+          "chunks": 94,
+          "payload_bytes": {
+            "0": 0,
+            "1": 320,
+            "2": 0
+          },
+          "first_byte_ns": 2800,
+          "last_byte_ns": 649780
+        },
+        {
+          "port": 5,
+          "bin": "matched-n3-m0-b320-p5.bin",
+          "wire_bytes": 790,
+          "chunks": 94,
+          "payload_bytes": {
+            "0": 320,
+            "1": 0,
+            "2": 0
+          },
+          "first_byte_ns": 2760,
+          "last_byte_ns": 649740
+        }
+      ],
+      "drops": [
+        0,
+        0,
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        320,
+        320,
+        320
+      ],
+      "delivered": [
+        320,
+        320,
+        320
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 3,
+      "outputs": [
+        3,
+        4,
+        5
+      ],
+      "mode": 0,
+      "mode_name": "drr",
+      "bytes_per_input": 64,
+      "payload_bytes": 192,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 64,
+          "sha256": "c2956c130be7cacbafc966a2ee1a41adf2e18f77fba65c2e349c8880bf53b0f3"
+        },
+        {
+          "flow": 1,
+          "input_port": 1,
+          "bytes": 64,
+          "sha256": "3db0358ab03b79ef642557e94ece2785a155111627e341e362d810eb02102e97"
+        },
+        {
+          "flow": 2,
+          "input_port": 2,
+          "bytes": 64,
+          "sha256": "5df2fd5e362361baed6590f4656ef96bd76d0d917c8bfe461435ce8893f5fb72"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16,
+          16,
+          16
+        ],
+        "eligible_mask": 7,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 128000,
+        "first_sck_rise_ns": 2200,
+        "first_wire_byte_ns": 2760,
+        "last_wire_byte_ns": 140580,
+        "wall_ns": 140580,
+        "payload_mbps": 10.926163038839094,
+        "wire_mbps": 28.851899274434487,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 125736,
+        "stop_ns": 222500
+      },
+      "wire_bytes": 507,
+      "chunks": 63,
+      "lanes": [
+        {
+          "port": 3,
+          "bin": "matched-n3-m0-b64-p3.bin",
+          "wire_bytes": 169,
+          "chunks": 21,
+          "payload_bytes": {
+            "0": 0,
+            "1": 0,
+            "2": 64
+          },
+          "first_byte_ns": 2820,
+          "last_byte_ns": 140580
+        },
+        {
+          "port": 4,
+          "bin": "matched-n3-m0-b64-p4.bin",
+          "wire_bytes": 169,
+          "chunks": 21,
+          "payload_bytes": {
+            "0": 0,
+            "1": 64,
+            "2": 0
+          },
+          "first_byte_ns": 2800,
+          "last_byte_ns": 140560
+        },
+        {
+          "port": 5,
+          "bin": "matched-n3-m0-b64-p5.bin",
+          "wire_bytes": 169,
+          "chunks": 21,
+          "payload_bytes": {
+            "0": 64,
+            "1": 0,
+            "2": 0
+          },
+          "first_byte_ns": 2760,
+          "last_byte_ns": 140520
+        }
+      ],
+      "drops": [
+        0,
+        0,
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        64,
+        64,
+        64
+      ],
+      "delivered": [
+        64,
+        64,
+        64
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 3,
+      "outputs": [
+        3,
+        4,
+        5
+      ],
+      "mode": 1,
+      "mode_name": "urgency",
+      "bytes_per_input": 320,
+      "payload_bytes": 960,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 320,
+          "sha256": "0c34f800fd8126fd73c6e3a6e6e89301d54065c5ab8b3fd2006dfd78b0dae1ad"
+        },
+        {
+          "flow": 1,
+          "input_port": 1,
+          "bytes": 320,
+          "sha256": "1961eec43178fa0284cc8447aadd33a71b64900bc6f7cd0254d250e312a21bfb"
+        },
+        {
+          "flow": 2,
+          "input_port": 2,
+          "bytes": 320,
+          "sha256": "9d06aba9ce25781fbb3a51489516b98e99415d3229c13ff060c6fbfeabeee3d4"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16,
+          16,
+          16
+        ],
+        "eligible_mask": 7,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 640000,
+        "first_sck_rise_ns": 12480,
+        "first_wire_byte_ns": 13040,
+        "last_wire_byte_ns": 672640,
+        "wall_ns": 672640,
+        "payload_mbps": 11.417697431018079,
+        "wire_mbps": 22.716460513796385,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 497448,
+        "stop_ns": 754560
+      },
+      "wire_bytes": 1910,
+      "chunks": 190,
+      "lanes": [
+        {
+          "port": 3,
+          "bin": "matched-n3-m1-b320-p3.bin",
+          "wire_bytes": 636,
+          "chunks": 64,
+          "payload_bytes": {
+            "0": 128,
+            "1": 109,
+            "2": 79
+          },
+          "first_byte_ns": 13040,
+          "last_byte_ns": 672640
+        },
+        {
+          "port": 4,
+          "bin": "matched-n3-m1-b320-p4.bin",
+          "wire_bytes": 639,
+          "chunks": 63,
+          "payload_bytes": {
+            "0": 83,
+            "1": 132,
+            "2": 109
+          },
+          "first_byte_ns": 13060,
+          "last_byte_ns": 659900
+        },
+        {
+          "port": 5,
+          "bin": "matched-n3-m1-b320-p5.bin",
+          "wire_bytes": 635,
+          "chunks": 63,
+          "payload_bytes": {
+            "0": 109,
+            "1": 79,
+            "2": 132
+          },
+          "first_byte_ns": 13080,
+          "last_byte_ns": 659920
+        }
+      ],
+      "drops": [
+        0,
+        0,
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        320,
+        320,
+        320
+      ],
+      "delivered": [
+        320,
+        320,
+        320
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 3,
+      "outputs": [
+        3,
+        4,
+        5
+      ],
+      "mode": 1,
+      "mode_name": "urgency",
+      "bytes_per_input": 64,
+      "payload_bytes": 192,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 64,
+          "sha256": "c2956c130be7cacbafc966a2ee1a41adf2e18f77fba65c2e349c8880bf53b0f3"
+        },
+        {
+          "flow": 1,
+          "input_port": 1,
+          "bytes": 64,
+          "sha256": "3db0358ab03b79ef642557e94ece2785a155111627e341e362d810eb02102e97"
+        },
+        {
+          "flow": 2,
+          "input_port": 2,
+          "bytes": 64,
+          "sha256": "5df2fd5e362361baed6590f4656ef96bd76d0d917c8bfe461435ce8893f5fb72"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16,
+          16,
+          16
+        ],
+        "eligible_mask": 7,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 128000,
+        "first_sck_rise_ns": 12480,
+        "first_wire_byte_ns": 13040,
+        "last_wire_byte_ns": 158860,
+        "wall_ns": 158860,
+        "payload_mbps": 9.668890847286919,
+        "wire_mbps": 20.244240211506987,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 125736,
+        "stop_ns": 240780
+      },
+      "wire_bytes": 402,
+      "chunks": 42,
+      "lanes": [
+        {
+          "port": 3,
+          "bin": "matched-n3-m1-b64-p3.bin",
+          "wire_bytes": 134,
+          "chunks": 14,
+          "payload_bytes": {
+            "0": 41,
+            "1": 11,
+            "2": 12
+          },
+          "first_byte_ns": 13040,
+          "last_byte_ns": 158860
+        },
+        {
+          "port": 4,
+          "bin": "matched-n3-m1-b64-p4.bin",
+          "wire_bytes": 134,
+          "chunks": 14,
+          "payload_bytes": {
+            "0": 12,
+            "1": 41,
+            "2": 11
+          },
+          "first_byte_ns": 13060,
+          "last_byte_ns": 158820
+        },
+        {
+          "port": 5,
+          "bin": "matched-n3-m1-b64-p5.bin",
+          "wire_bytes": 134,
+          "chunks": 14,
+          "payload_bytes": {
+            "0": 11,
+            "1": 12,
+            "2": 41
+          },
+          "first_byte_ns": 13080,
+          "last_byte_ns": 158840
+        }
+      ],
+      "drops": [
+        0,
+        0,
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        64,
+        64,
+        64
+      ],
+      "delivered": [
+        64,
+        64,
+        64
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 5,
+      "outputs": [
+        5
+      ],
+      "mode": 0,
+      "mode_name": "drr",
+      "bytes_per_input": 320,
+      "payload_bytes": 1600,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 320,
+          "sha256": "0c34f800fd8126fd73c6e3a6e6e89301d54065c5ab8b3fd2006dfd78b0dae1ad"
+        },
+        {
+          "flow": 1,
+          "input_port": 1,
+          "bytes": 320,
+          "sha256": "1961eec43178fa0284cc8447aadd33a71b64900bc6f7cd0254d250e312a21bfb"
+        },
+        {
+          "flow": 2,
+          "input_port": 2,
+          "bytes": 320,
+          "sha256": "9d06aba9ce25781fbb3a51489516b98e99415d3229c13ff060c6fbfeabeee3d4"
+        },
+        {
+          "flow": 3,
+          "input_port": 3,
+          "bytes": 320,
+          "sha256": "cbffa5c206c661eb64e291aa70ae6e9df3e4e87625f11d5c24dd89aed7568ef8"
+        },
+        {
+          "flow": 4,
+          "input_port": 4,
+          "bytes": 320,
+          "sha256": "260bc5b6cf75450f85a94c2f21656c29a13daaa7a30894d48dc922681e5fe0b3"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "eligible_mask": 31,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 640000,
+        "first_sck_rise_ns": 2200,
+        "first_wire_byte_ns": 2760,
+        "last_wire_byte_ns": 1769080,
+        "wall_ns": 1769080,
+        "payload_mbps": 7.235399190539716,
+        "wire_mbps": 9.745178284758179,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 807208,
+        "stop_ns": 1851000
+      },
+      "wire_bytes": 2155,
+      "chunks": 111,
+      "lanes": [
+        {
+          "port": 5,
+          "bin": "matched-n5-m0-b320-p5.bin",
+          "wire_bytes": 2155,
+          "chunks": 111,
+          "payload_bytes": {
+            "0": 320,
+            "1": 320,
+            "2": 320,
+            "3": 320,
+            "4": 320
+          },
+          "first_byte_ns": 2760,
+          "last_byte_ns": 1769080
+        }
+      ],
+      "drops": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "delivered": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 5,
+      "outputs": [
+        5
+      ],
+      "mode": 0,
+      "mode_name": "drr",
+      "bytes_per_input": 64,
+      "payload_bytes": 320,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 64,
+          "sha256": "c2956c130be7cacbafc966a2ee1a41adf2e18f77fba65c2e349c8880bf53b0f3"
+        },
+        {
+          "flow": 1,
+          "input_port": 1,
+          "bytes": 64,
+          "sha256": "3db0358ab03b79ef642557e94ece2785a155111627e341e362d810eb02102e97"
+        },
+        {
+          "flow": 2,
+          "input_port": 2,
+          "bytes": 64,
+          "sha256": "5df2fd5e362361baed6590f4656ef96bd76d0d917c8bfe461435ce8893f5fb72"
+        },
+        {
+          "flow": 3,
+          "input_port": 3,
+          "bytes": 64,
+          "sha256": "0fe2a9c7483bcc63b5bd3e54d160fba3ffb5983b755a3ea034565051ecebefa4"
+        },
+        {
+          "flow": 4,
+          "input_port": 4,
+          "bytes": 64,
+          "sha256": "5ac55ad7451d7d02fa6fa4e64016ff582a631eeec2c7bc8869e80363e8ad5cde"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "eligible_mask": 31,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 128000,
+        "first_sck_rise_ns": 2200,
+        "first_wire_byte_ns": 2760,
+        "last_wire_byte_ns": 391480,
+        "wall_ns": 391480,
+        "payload_mbps": 6.53928680903239,
+        "wire_mbps": 9.706753857157453,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 187688,
+        "stop_ns": 473400
+      },
+      "wire_bytes": 475,
+      "chunks": 31,
+      "lanes": [
+        {
+          "port": 5,
+          "bin": "matched-n5-m0-b64-p5.bin",
+          "wire_bytes": 475,
+          "chunks": 31,
+          "payload_bytes": {
+            "0": 64,
+            "1": 64,
+            "2": 64,
+            "3": 64,
+            "4": 64
+          },
+          "first_byte_ns": 2760,
+          "last_byte_ns": 391480
+        }
+      ],
+      "drops": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "delivered": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 5,
+      "outputs": [
+        5
+      ],
+      "mode": 1,
+      "mode_name": "urgency",
+      "bytes_per_input": 320,
+      "payload_bytes": 1600,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 320,
+          "sha256": "0c34f800fd8126fd73c6e3a6e6e89301d54065c5ab8b3fd2006dfd78b0dae1ad"
+        },
+        {
+          "flow": 1,
+          "input_port": 1,
+          "bytes": 320,
+          "sha256": "1961eec43178fa0284cc8447aadd33a71b64900bc6f7cd0254d250e312a21bfb"
+        },
+        {
+          "flow": 2,
+          "input_port": 2,
+          "bytes": 320,
+          "sha256": "9d06aba9ce25781fbb3a51489516b98e99415d3229c13ff060c6fbfeabeee3d4"
+        },
+        {
+          "flow": 3,
+          "input_port": 3,
+          "bytes": 320,
+          "sha256": "cbffa5c206c661eb64e291aa70ae6e9df3e4e87625f11d5c24dd89aed7568ef8"
+        },
+        {
+          "flow": 4,
+          "input_port": 4,
+          "bytes": 320,
+          "sha256": "260bc5b6cf75450f85a94c2f21656c29a13daaa7a30894d48dc922681e5fe0b3"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "eligible_mask": 31,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 640000,
+        "first_sck_rise_ns": 12480,
+        "first_wire_byte_ns": 13040,
+        "last_wire_byte_ns": 1758820,
+        "wall_ns": 1758820,
+        "payload_mbps": 7.277606577136944,
+        "wire_mbps": 9.688313755813557,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 807208,
+        "stop_ns": 1840740
+      },
+      "wire_bytes": 2130,
+      "chunks": 106,
+      "lanes": [
+        {
+          "port": 5,
+          "bin": "matched-n5-m1-b320-p5.bin",
+          "wire_bytes": 2130,
+          "chunks": 106,
+          "payload_bytes": {
+            "0": 320,
+            "1": 320,
+            "2": 320,
+            "3": 320,
+            "4": 320
+          },
+          "first_byte_ns": 13040,
+          "last_byte_ns": 1758820
+        }
+      ],
+      "drops": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "delivered": [
+        320,
+        320,
+        320,
+        320,
+        320
+      ],
+      "exact": true,
+      "errors": []
+    },
+    {
+      "bench": "agg_matched",
+      "side": "rtl",
+      "inputs": 5,
+      "outputs": [
+        5
+      ],
+      "mode": 1,
+      "mode_name": "urgency",
+      "bytes_per_input": 64,
+      "payload_bytes": 320,
+      "seed": 37,
+      "flows": [
+        {
+          "flow": 0,
+          "input_port": 0,
+          "bytes": 64,
+          "sha256": "c2956c130be7cacbafc966a2ee1a41adf2e18f77fba65c2e349c8880bf53b0f3"
+        },
+        {
+          "flow": 1,
+          "input_port": 1,
+          "bytes": 64,
+          "sha256": "3db0358ab03b79ef642557e94ece2785a155111627e341e362d810eb02102e97"
+        },
+        {
+          "flow": 2,
+          "input_port": 2,
+          "bytes": 64,
+          "sha256": "5df2fd5e362361baed6590f4656ef96bd76d0d917c8bfe461435ce8893f5fb72"
+        },
+        {
+          "flow": 3,
+          "input_port": 3,
+          "bytes": 64,
+          "sha256": "0fe2a9c7483bcc63b5bd3e54d160fba3ffb5983b755a3ea034565051ecebefa4"
+        },
+        {
+          "flow": 4,
+          "input_port": 4,
+          "bytes": 64,
+          "sha256": "5ac55ad7451d7d02fa6fa4e64016ff582a631eeec2c7bc8869e80363e8ad5cde"
+        }
+      ],
+      "config": {
+        "clk_hz": 50000000,
+        "baud": 5000000,
+        "uart": "8N1",
+        "sck_hz": 12500000,
+        "sync_tx_half": 2,
+        "chunk_max": 16,
+        "min_chunk": 16,
+        "max_age_clocks": 512,
+        "weights": [
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "eligible_mask": 31,
+        "framing": "3 B header + payload + CRC-16"
+      },
+      "timing": {
+        "clock_ns": 20,
+        "origin": "first UART start bit, all inputs together",
+        "input_end_ns": 128000,
+        "first_sck_rise_ns": 12480,
+        "first_wire_byte_ns": 13040,
+        "last_wire_byte_ns": 381220,
+        "wall_ns": 381220,
+        "payload_mbps": 6.715282514033891,
+        "wire_mbps": 9.44336603536016,
+        "quiet_clocks": 4096,
+        "timeout_clocks": 187688,
+        "stop_ns": 463140
+      },
+      "wire_bytes": 450,
+      "chunks": 26,
+      "lanes": [
+        {
+          "port": 5,
+          "bin": "matched-n5-m1-b64-p5.bin",
+          "wire_bytes": 450,
+          "chunks": 26,
+          "payload_bytes": {
+            "0": 64,
+            "1": 64,
+            "2": 64,
+            "3": 64,
+            "4": 64
+          },
+          "first_byte_ns": 13040,
+          "last_byte_ns": 381220
+        }
+      ],
+      "drops": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "drops_total": 0,
+      "drops_saturated": false,
+      "sent_counter": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "delivered": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "exact": true,
+      "errors": []
+    }
+  ]
+}

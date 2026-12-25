@@ -1,0 +1,50 @@
+{
+  "scope": "Nexys 4 DDR Rev C, xc7a100tcsg324-1. Vivado 2026.2 implementation only. No board programmed. No external timing validation.",
+  "clock_mhz": 50,
+  "setup_ns": 0.415,
+  "hold_ns": 0.045,
+  "routed_nets": 10906,
+  "route_errors": 0,
+  "drc_items": 0,
+  "unconstrained_internal_endpoints": 0,
+  "missing_external_delays": {
+    "inputs": 5,
+    "outputs": 9
+  },
+  "top": {
+    "luts": 8003,
+    "ffs": 4139,
+    "ramb36": 5
+  },
+  "fixture": {
+    "luts": 738,
+    "ffs": 533,
+    "ramb36": 5
+  },
+  "inputs_sha256": {
+    "bench/build.tcl": "2f94a8c343ceee95d1f98081bdc190eb73b83ea869238ebb78e3b7855b735439",
+    "bench/fixture.v": "a0578ac47fc9a03c45f622395c553f56e751282bd1e1689afeea55eeb7eb4ec1",
+    "bench/nexys_bench.v": "d227e359154614bd696181137fffb83a1be13b975cd4c5b343814f7d32caa187",
+    "demo/nexys_sensors.xdc": "1d0e0097ae12dcf0e24cd8e0163ff7c8b056d0755a63e6c0b1db8d0f9d0adb71",
+    "src/agg_link.v": "3316316ec9a8afdf5dfc7b59bee10f913ce5d2556cbe5ae8060159f0f12c7e6d",
+    "src/agg_steps.v": "670ca2fb1bffd44cc07c2886294465f4533b43ad822d4ca38d8d1837576f876a",
+    "src/agg_top.v": "00a431ae6e73eda5d59a1ce9f6f030341278e5d59364b28e6976c8edcb686da9",
+    "src/agg_transaction.v": "2fa3ea878f0d9ba5d30f8b2e3660aa2c3727bbb2f6fc37b96bd1381ffda51faf",
+    "src/dispatch.v": "81286dc84a92e69665d672c7ef662d78f6028534537303bb2be6adcd1985311c",
+    "src/host_port.v": "e6e1d539ca5de93f95149b4065b251b4cd929e19b94eae7be0c3dd5aab053655",
+    "src/port_ctl.v": "bd3ae75c349c26eb8efcf266ed2e5b3312ae0cddf5351cffd58a6da097bba29b",
+    "src/port_pins.v": "f0030dc53ad421d4bee5c289715c93c2b6f7ab813c29dddfc385c262075ce4eb",
+    "src/port_store.v": "39d396763bfa141c3cd61ab8672e1f7877af4d9c998f495777c57993b1d40f3d",
+    "src/wide_out.v": "c9c01754565937235a4b781e117dcf3d79307fb0a15b6a471663dce78838ed21",
+    "src/wire_engine.v": "3df2aae2d176b74711f9bd34b99be0fc8558d097884c835a3ff506fa8e54e4e2"
+  },
+  "artifacts_sha256": {
+    "bench.bit": "706115ee349fa8363a8e47effde9561feb4183bae8202fff44090eb1fd842336",
+    "bench.dcp": "71f113fbccc2db056855ad9917822a77e1d711706a563838b67550205fded31e",
+    "timing.rpt": "f5f66abbe45f61c376a366be2e3564f19bea654b3b76ba73348abf460c916d4c",
+    "utilization.rpt": "0fdb1f7ec5b31bd53891c7c78e6f5cda9b0e8cbbfb8dd6554cab84ee1a57dee1",
+    "route.rpt": "a1ea57a41c13f610547d813939c7d79b8e1a7e1c96e32b4020717c9510ac0a2d",
+    "io.rpt": "1d475d8455786843ef336371c18f79e25b7424d3c39a75c3c72b612ccf145db7",
+    "drc.rpt": "0babf9b8e346e131d2181310667b05b8ddb924906c2cdaeff1b260a1204346f2"
+  }
+}

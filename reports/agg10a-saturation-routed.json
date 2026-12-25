@@ -1,0 +1,51 @@
+{
+  "overflow_raw": {
+    "host_div": 50,
+    "source_sha256": "0007c3240db0da07d1088030dc667694458ede78589852bae75a2e0c91d562ea",
+    "offered": 704,
+    "verified_pushes": 704,
+    "rejected_pushes": 266,
+    "rolled_back_bytes": 0,
+    "delivered": 438,
+    "lost": 266,
+    "accepted_prefix": 418,
+    "post_loss_bytes": 20,
+    "output_sha256": "6baae9fb53330707ae47a86f904f02b004d783de515e359988f0aa3afee6480e",
+    "edges": {
+      "3": 48,
+      "4": 4656
+    },
+    "drops": 15,
+    "overrun": true,
+    "input_gaps": 0,
+    "input_crc_errors": 0,
+    "gate_edges_matched": true,
+    "rtl_capture_sha256": "f7f6568850ca6ccdc803f2f29fdee3c1e9dece23f3de53cb38c9f0278303e197",
+    "gate_capture_sha256": "32678e69d4dbd6c87abfdf31fed975cb780612f6ce96ad3561bae34a48b9ef7a"
+  },
+  "overflow_framed": {
+    "host_div": 50,
+    "source_sha256": "0007c3240db0da07d1088030dc667694458ede78589852bae75a2e0c91d562ea",
+    "offered": 704,
+    "verified_pushes": 704,
+    "rejected_pushes": 158,
+    "rolled_back_bytes": 98,
+    "delivered": 448,
+    "lost": 256,
+    "accepted_prefix": 432,
+    "post_loss_bytes": 16,
+    "output_sha256": "5fb9c900567c881463d7450bee166deea32abecdb676dbc049e623fb004a302e",
+    "edges": {
+      "3": 4704,
+      "4": 0
+    },
+    "drops": 15,
+    "overrun": true,
+    "input_gaps": 1,
+    "input_crc_errors": 0,
+    "gate_edges_matched": true,
+    "rtl_capture_sha256": "61f81789a98c45517b697b642c75cd3d0980f7ecedeadb8405727f03cfb7bd5f",
+    "gate_capture_sha256": "adf819f71e22999b0975ace1a7ca94f78fe020336befa445d46971c2f4182ede"
+  },
+  "netlist_sha256": "db150282e7a221a3bab38636c1d65a60014ce7f80877b3f27db96bad3786ec84"
+}

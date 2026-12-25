@@ -1,0 +1,2 @@
+# Preserve build input and gate replay digests on Windows and Linux.
+* text=auto eol=lf

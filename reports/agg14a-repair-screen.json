@@ -1,0 +1,217 @@
+{
+  "scope": "Same synthesis. Same placement except wide6 (two middle SRAMs moved horizontally by 89.92 um each). Step 33 pre-CTS STA and three-iteration global routes without timing prioritization. No extracted or detailed route claims.",
+  "design": "agg14a",
+  "synthesis_sha256": "23a4cf2b85947159cfdf59f93993eaaef100c1fbaa4bba3629109b657d4d38eb",
+  "variants": {
+    "reset": {
+      "removed_before_repair": 327,
+      "buffer_count": 3731,
+      "buffers_by_master": {
+        "sg13cmos5l_buf_1": 3014,
+        "sg13cmos5l_buf_4": 524,
+        "sg13cmos5l_buf_8": 124,
+        "sg13cmos5l_buf_2": 69
+      },
+      "buffer_area_um2": 33031.152,
+      "contracted_signal_nets": 33793,
+      "nonbuffer_logic": 30350,
+      "def_sha256": "e9ad7c941aae4419547b82fb265b24e6de094c671276872da16a803ebd620d69",
+      "placement_hpwl_um": 2004439.1,
+      "early_setup_ns": 3.6,
+      "early_hold_ns": -0.54,
+      "early_electrical_flags": 18,
+      "spans_at_740": 1183,
+      "three_iteration_route": {
+        "wire_um": 2974168,
+        "overflow": {
+          "Metal2": 7,
+          "Metal3": 789,
+          "Metal4": 2,
+          "Total": 798
+        },
+        "capacity": 717853,
+        "demand": 321129
+      }
+    },
+    "resetdata": {
+      "removed_before_repair": 424,
+      "buffer_count": 3694,
+      "buffers_by_master": {
+        "sg13cmos5l_buf_1": 3009,
+        "sg13cmos5l_buf_4": 501,
+        "sg13cmos5l_buf_2": 69,
+        "sg13cmos5l_buf_8": 115
+      },
+      "buffer_area_um2": 32448.7296,
+      "contracted_signal_nets": 33793,
+      "nonbuffer_logic": 30350,
+      "def_sha256": "f9754ef2bac59fdfb062810e49c159c440fa7652b682c12ec765475f5b9ded6e",
+      "placement_hpwl_um": 1977992.0,
+      "early_setup_ns": 3.6,
+      "early_hold_ns": -0.54,
+      "early_electrical_flags": 18,
+      "spans_at_740": 1159,
+      "three_iteration_route": {
+        "wire_um": 2905452,
+        "overflow": {
+          "Metal2": 15,
+          "Metal3": 607,
+          "Metal4": 0,
+          "Total": 622
+        },
+        "capacity": 717853,
+        "demand": 313189
+      }
+    },
+    "resetbus": {
+      "removed_before_repair": 514,
+      "buffer_count": 3683,
+      "buffers_by_master": {
+        "sg13cmos5l_buf_1": 3007,
+        "sg13cmos5l_buf_4": 497,
+        "sg13cmos5l_buf_2": 68,
+        "sg13cmos5l_buf_8": 111
+      },
+      "buffer_area_um2": 32272.7328,
+      "contracted_signal_nets": 33793,
+      "nonbuffer_logic": 30350,
+      "def_sha256": "7e4d539668ec476481f8477503897aa499704a9df8782fceb7bb1018d2b5d261",
+      "placement_hpwl_um": 1965213.8,
+      "early_setup_ns": 3.6,
+      "early_hold_ns": -0.54,
+      "early_electrical_flags": 18,
+      "spans_at_740": 1142,
+      "three_iteration_route": {
+        "wire_um": 2903040,
+        "overflow": {
+          "Metal2": 4,
+          "Metal3": 402,
+          "Metal4": 3,
+          "Total": 409
+        },
+        "capacity": 717853,
+        "demand": 312377
+      }
+    },
+    "resetdecode": {
+      "removed_before_repair": 723,
+      "buffer_count": 3668,
+      "buffers_by_master": {
+        "sg13cmos5l_buf_1": 2996,
+        "sg13cmos5l_buf_4": 497,
+        "sg13cmos5l_buf_8": 108,
+        "sg13cmos5l_buf_2": 67
+      },
+      "buffer_area_um2": 32113.0656,
+      "contracted_signal_nets": 33793,
+      "nonbuffer_logic": 30350,
+      "def_sha256": "4895a74d0eb24b499fd09417b76b65e49c307f92445cdeb3a3b4294ca3dddc2d",
+      "placement_hpwl_um": 1937286.0,
+      "early_setup_ns": 2.62,
+      "early_hold_ns": -0.54,
+      "early_electrical_flags": 18,
+      "spans_at_740": 1100,
+      "three_iteration_route": {
+        "wire_um": 2833077,
+        "overflow": {
+          "Metal2": 1,
+          "Metal3": 440,
+          "Metal4": 1,
+          "Total": 442
+        },
+        "capacity": 717853,
+        "demand": 304192
+      }
+    },
+    "resetwide": {
+      "removed_before_repair": 980,
+      "buffer_count": 3648,
+      "buffers_by_master": {
+        "sg13cmos5l_buf_1": 2984,
+        "sg13cmos5l_buf_4": 491,
+        "sg13cmos5l_buf_2": 65,
+        "sg13cmos5l_buf_8": 108
+      },
+      "buffer_area_um2": 31920.7392,
+      "contracted_signal_nets": 33793,
+      "nonbuffer_logic": 30350,
+      "def_sha256": "396b191d43a1b58ff9c33a1cc4e57962e2467abb5dc5c374fdc41736be97d563",
+      "placement_hpwl_um": 1919506.6,
+      "early_setup_ns": 2.14,
+      "early_hold_ns": -0.54,
+      "early_electrical_flags": 18,
+      "spans_at_740": 1084,
+      "three_iteration_route": {
+        "wire_um": 2810448,
+        "overflow": {
+          "Metal2": 1,
+          "Metal3": 170,
+          "Metal4": 0,
+          "Total": 171
+        },
+        "capacity": 717853,
+        "demand": 301325
+      }
+    },
+    "wide6-resetbus": {
+      "removed_before_repair": 514,
+      "buffer_count": 3662,
+      "buffers_by_master": {
+        "sg13cmos5l_buf_1": 2997,
+        "sg13cmos5l_buf_4": 478,
+        "sg13cmos5l_buf_2": 63,
+        "sg13cmos5l_buf_8": 124
+      },
+      "buffer_area_um2": 32185.6416,
+      "contracted_signal_nets": 33793,
+      "nonbuffer_logic": 30350,
+      "def_sha256": "418a23de5ed72fc6273623306ecb5727f9931df9cd1cc5b611e5113d92677f07",
+      "placement_hpwl_um": 1903775.3,
+      "early_setup_ns": 3.46,
+      "early_hold_ns": -0.56,
+      "early_electrical_flags": 16,
+      "spans_at_740": 1016,
+      "three_iteration_route": {
+        "wire_um": 2779092,
+        "overflow": {
+          "Metal2": 0,
+          "Metal3": 92,
+          "Metal4": 3,
+          "Total": 95
+        },
+        "capacity": 718133,
+        "demand": 297162
+      }
+    },
+    "wide6-resetwide": {
+      "removed_before_repair": 980,
+      "buffer_count": 3621,
+      "buffers_by_master": {
+        "sg13cmos5l_buf_1": 2967,
+        "sg13cmos5l_buf_4": 473,
+        "sg13cmos5l_buf_2": 60,
+        "sg13cmos5l_buf_8": 121
+      },
+      "buffer_area_um2": 31797.36,
+      "contracted_signal_nets": 33793,
+      "nonbuffer_logic": 30350,
+      "def_sha256": "6a94829c43ff89e99b2e40b6c3a9d51bb6a982e25407f97184880f07b370f712",
+      "placement_hpwl_um": 1867745.0,
+      "early_setup_ns": 2.03,
+      "early_hold_ns": -0.56,
+      "early_electrical_flags": 16,
+      "spans_at_740": 993,
+      "three_iteration_route": {
+        "wire_um": 2722039,
+        "overflow": {
+          "Metal2": 0,
+          "Metal3": 84,
+          "Metal4": 0,
+          "Total": 84
+        },
+        "capacity": 718133,
+        "demand": 289974
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+# Formal proof of port_pins invariants 1-5 (aggregator-pinmap.md section 2.2):
+#   1. Single output owner per uo[0..6], uo[7] never driven
+#   2. Single bidirectional owner and driver per uio[0..7]
+#   3. Mode G2 partner silence (partner OE forced 0, owns/drives no pins)
+#   4. Hardware open-drain safety (never drives logic high, comb + registered)
+#   5. Glitch-free config stability (no owner/cfg change while old or new owner busy)
+read_verilog -formal -DPORT_PINS_FORMAL src/port_pins.v
+prep -top port_pins -flatten
+async2sync
+chformal -lower
+memory_map
+opt_clean
+sat -verify -prove-asserts -tempinduct -maxsteps 5 -set-at 1 rst_n 0 -show-ports

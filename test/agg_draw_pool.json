@@ -1,0 +1,18 @@
+{
+  "trial": "agg9b-held-out-v1",
+  "commit": "711ae1cae14152e817a2d3aebaf45bf8dc0a0843",
+  "netlist_sha256": "1d40cc7f2f7c78c88cd52cd4aaa51c7e5767e25db69dd597c93617abaa24e7d7",
+  "gds_sha256": "329b8e32921719f1f23156e25d830388e929d2904713ea71900aa37625137a1c",
+  "clock_hz": 50000000,
+  "host_divider": 50,
+  "beacon": "https://api.drand.sh/8990e7a9aaed2ffed73dbd7092123d6f289930540d7651336225dc172e51b2ce/public/6746725",
+  "round_utc": "2026-12-21T05:59:30Z",
+  "selection": "One per pair. Read the first four randomness bytes, in order; even selects left, odd selects right. No retries, replacements or omissions.",
+  "pairs": [
+    ["WS2812B one GRB pixel and reset", "DShot150 throttle frame including checksum"],
+    ["MAX7219 digit register writes", "74HC595 byte writes with separate latch pulse"],
+    ["MIDI DIN note on and note off", "APA102 start, one pixel and end clocks"],
+    ["74HC165 parallel load and serial read", "TM1638 key scan response, LSB-first read phase only"]
+  ],
+  "contract": "Digital interface profiles, not complete protocol stacks or electrical compliance. No existing target-specific programs identified in the frozen tests. No RTL, mapped netlist or assembler changes. Load new programs via host UART, at most 32 words per bank. Each trial uses fixed port roles after setup. Verify payload and wire timing independently from observed pins with a separate decoder or peer model, including non-palindromic patterns. Report all outcomes, limits and the actual evidence tier. No board is involved."
+}

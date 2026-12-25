@@ -1,0 +1,61 @@
+{
+  "scope": "agg14c, six-pitch SRAM stagger, reset and host tree rebuild; steps 58 and 59. Nominal SPEF across three PVT corners. Not full signoff or a functional simulation.",
+  "clock_period_ns": 20,
+  "sram_count": 6,
+  "standard_cell_utilization": 0.596068,
+  "detailed_wirelength_um": 2406340,
+  "vias": 311266,
+  "synthesis_sha256": "23a4cf2b85947159cfdf59f93993eaaef100c1fbaa4bba3629109b657d4d38eb",
+  "repair_def_sha256": "418a23de5ed72fc6273623306ecb5727f9931df9cd1cc5b611e5113d92677f07",
+  "netlist_sha256": "1ba88e0654138ddcae64a25ce46f0557b2427f0538a8d1045889314510d31025",
+  "spef_sha256": "e6ce5386471c3d57c7896716ca19a72da046c15047ea2a5d29aaaa45b2aa79d8",
+  "sta_state_sha256": "f994a49d64cb8800915f08ae844c10f15c0fded3c877f520df35390f2b134936",
+  "corners": {
+    "nom_fast_1p32V_m40C": {
+      "timing__setup__ws": 3.9261741635773784,
+      "timing__hold__ws": 0.09846967964180652,
+      "timing__setup__tns": 0,
+      "timing__hold__tns": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_fanout_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "checks_sha256": "e0941ceccfe4d07466fa334d22e4eb8cebc09062b3d336515fc46206ecc98d03"
+    },
+    "nom_slow_1p08V_125C": {
+      "timing__setup__ws": 1.7150255034889315,
+      "timing__hold__ws": 0.6295362187512455,
+      "timing__setup__tns": 0,
+      "timing__hold__tns": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_fanout_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "checks_sha256": "af2fba2e2152cb5b173106ab1efa5fc242609512c125b2111a47563fd61882fa"
+    },
+    "nom_typ_1p20V_25C": {
+      "timing__setup__ws": 3.1201939692905643,
+      "timing__hold__ws": 0.29625358560413734,
+      "timing__setup__tns": 0,
+      "timing__hold__tns": 0,
+      "design__max_slew_violation__count": 0,
+      "design__max_fanout_violation__count": 0,
+      "design__max_cap_violation__count": 0,
+      "checks_sha256": "6170b72821cf4733de9b96aba9d7edba919bad87971cf2347fbb5fb2cac4173d"
+    }
+  },
+  "checks": {
+    "route__drc_errors": 0,
+    "route__antenna_violation__count": 0,
+    "design__critical_disconnected_pin__count": 0
+  },
+  "noncritical_disconnected_pins": [
+    "ena"
+  ],
+  "power": {
+    "inherited_step21_flags": 348,
+    "connected_step59": [
+      "VPWR",
+      "VGND"
+    ],
+    "log_sha256": "1b5e3aeccbfc67378f258854f00d4bfb050198cb62be8e162d0bf99964ac6ec6"
+  }
+}

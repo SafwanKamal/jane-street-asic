@@ -1,0 +1,52 @@
+# Adapted from the Tiny Tapeout IHP template (Apache-2.0).
+project:
+  title: "Programmable N-to-M interface aggregator"
+  author: "SafwanKamal"
+  discord: ""
+  description: "Six programmable ports, any N-to-M split, hardware framing, sequencing and weighted scheduling"
+  language: "Verilog"
+  clock_hz: 50000000
+  tiles: "8x4"
+  top_module: "tt_um_safwankamal_agg"
+  source_files:
+    - "agg_top.v"
+    - "agg_link.v"
+    - "agg_steps.v"
+    - "agg_transaction.v"
+    - "port_ctl.v"
+    - "wire_engine.v"
+    - "port_store.v"
+    - "dispatch.v"
+    - "host_port.v"
+    - "port_pins.v"
+    - "wide_out.v"
+
+pinout:
+  ui[0]: "Port 0 in"
+  ui[1]: "Port 1 in"
+  ui[2]: "Port 2 in"
+  ui[3]: "Port 3 in"
+  ui[4]: "Port 4 in"
+  ui[5]: "Port 5 in"
+  ui[6]: "Extension in"
+  ui[7]: "Host UART RX"
+
+  uo[0]: "Port 0 out"
+  uo[1]: "Port 1 out"
+  uo[2]: "Port 2 out"
+  uo[3]: "Port 3 out"
+  uo[4]: "Port 4 out"
+  uo[5]: "Port 5 out"
+  uo[6]: "Extension out"
+  uo[7]: "Host UART TX"
+
+  uio[0]: "Port 0 bidir"
+  uio[1]: "Port 1 bidir"
+  uio[2]: "Port 2 bidir"
+  uio[3]: "Port 3 bidir"
+  uio[4]: "Port 4 bidir"
+  uio[5]: "Port 5 bidir"
+  uio[6]: "Extension bidir"
+  uio[7]: "Extension bidir"
+
+yaml_version: 6

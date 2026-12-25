@@ -1,0 +1,224 @@
+{
+  "scope": "Nexys wrapper RTL simulation only, bounded bursts with drain; not physical throughput.",
+  "clock_hz": 50000000,
+  "host_div": 50,
+  "seed": 83,
+  "source_hash": "e3783d919adb401ebd11805f42d1d42221e05f2bbebbb4f40d8b2720c60aab80",
+  "total_bytes": 2220,
+  "total_frames": 332,
+  "cases": {
+    "fan-1-5": {
+      "simulator": "Icarus Verilog version 12.0 (stable) ()",
+      "capture_sha256": "77d05753057bf51c6ca989683ecd6d7d58c24753afe934f697af84cb7dad0e3a",
+      "pins_sha256": "81b134848dc66a75e2865407ee4b3e950904b7db2a7525d3c736afc7c948b204",
+      "negative_controls_rejected": 12,
+      "metrics": {
+        "cycles": 6876,
+        "bytes": 64,
+        "frames": 36,
+        "drops": 0,
+        "errors": 0,
+        "goodput_mbps": 3.7230948225712623,
+        "p99_us": 13.7,
+        "max_us": 13.7,
+        "polls": null
+      },
+      "policy": [
+        2,
+        2,
+        2
+      ],
+      "wire_bytes": {
+        "1": 23,
+        "2": 60,
+        "3": 52,
+        "4": 40,
+        "5": 69
+      }
+    },
+    "fan-2-4": {
+      "simulator": "Icarus Verilog version 12.0 (stable) ()",
+      "capture_sha256": "e47c415038c6a9e6cfb2e37b4ea4e31b9b651ec7b0377c607d50cfe45874c738",
+      "pins_sha256": "8d539acc2b4adf8392a4b2a619577a107b6771fe444a82d4403719ce7423e1db",
+      "negative_controls_rejected": 12,
+      "metrics": {
+        "cycles": 7075,
+        "bytes": 128,
+        "frames": 42,
+        "drops": 0,
+        "errors": 0,
+        "goodput_mbps": 7.236749116607774,
+        "p99_us": 19.88,
+        "max_us": 19.92,
+        "polls": null
+      },
+      "policy": [
+        2,
+        2,
+        2
+      ],
+      "wire_bytes": {
+        "2": 163,
+        "3": 6,
+        "4": 163,
+        "5": 6
+      }
+    },
+    "fan-3-3": {
+      "simulator": "Icarus Verilog version 12.0 (stable) ()",
+      "capture_sha256": "f11865e5c3a5c4f288ff7f037bbd5d9b6815aa1ef9409337d925c54b3679c02b",
+      "pins_sha256": "a90167beef367b55f2e2a3ab2dd0d99bc97b352706afa823351b4a835a44c22b",
+      "negative_controls_rejected": 12,
+      "metrics": {
+        "cycles": 7199,
+        "bytes": 192,
+        "frames": 63,
+        "drops": 0,
+        "errors": 0,
+        "goodput_mbps": 10.668148353938047,
+        "p99_us": 19.92,
+        "max_us": 19.94,
+        "polls": null
+      },
+      "policy": [
+        2,
+        2,
+        2
+      ],
+      "wire_bytes": {
+        "3": 169,
+        "4": 169,
+        "5": 169
+      }
+    },
+    "fan-4-2": {
+      "simulator": "Icarus Verilog version 12.0 (stable) ()",
+      "capture_sha256": "4d0f06122205971c8d0d430f1e6d8d7e2cacd1eb88b8e13d5773c61e63e0868e",
+      "pins_sha256": "a2847ed3f2d56a8d3618f8cb03dfa88a917a5d5cf4fd06f3ad605d6d16fb3678",
+      "negative_controls_rejected": 12,
+      "metrics": {
+        "cycles": 8921,
+        "bytes": 256,
+        "frames": 32,
+        "drops": 0,
+        "errors": 0,
+        "goodput_mbps": 11.478533796659567,
+        "p99_us": 71.0,
+        "max_us": 73.48,
+        "polls": null
+      },
+      "policy": [
+        2,
+        2,
+        2
+      ],
+      "wire_bytes": {
+        "4": 207,
+        "5": 209
+      }
+    },
+    "fan-5-1": {
+      "simulator": "Icarus Verilog version 12.0 (stable) ()",
+      "capture_sha256": "c1ea267443842a561be361247aa0970f634416ff4b6efdef477dc22a83bf36e5",
+      "pins_sha256": "20d75b6f22705f88c6bdd0fe381dbb13e546d6a59d4e20a49fb9d05a5197b7cf",
+      "negative_controls_rejected": 12,
+      "metrics": {
+        "cycles": 19418,
+        "bytes": 320,
+        "frames": 28,
+        "drops": 0,
+        "errors": 0,
+        "goodput_mbps": 6.591822020805438,
+        "p99_us": 260.36,
+        "max_us": 266.28,
+        "polls": null
+      },
+      "policy": [
+        2,
+        3,
+        2
+      ],
+      "wire_bytes": {
+        "5": 460
+      }
+    },
+    "pressure-auto": {
+      "simulator": "Icarus Verilog version 12.0 (stable) ()",
+      "capture_sha256": "6aecd5aa2219dae6d5740a9343763a036ff51aeb6130857d2de550df19b908a2",
+      "pins_sha256": "f428be3fb2a664e8d36a8c7c27b0913fd26738e6dba1227c9c6479c37d5051bf",
+      "negative_controls_rejected": 12,
+      "metrics": {
+        "cycles": 36876,
+        "bytes": 420,
+        "frames": 41,
+        "drops": 0,
+        "errors": 0,
+        "goodput_mbps": 4.555808656036446,
+        "p99_us": 451.84,
+        "max_us": 459.84,
+        "polls": null
+      },
+      "policy": [
+        2,
+        3,
+        2
+      ],
+      "wire_bytes": {
+        "3": 331,
+        "4": 294
+      }
+    },
+    "pressure-drr": {
+      "simulator": "Icarus Verilog version 12.0 (stable) ()",
+      "capture_sha256": "1a8a191a9f3edcb78adf20131c71859f2d45d6fc60b69d7e02b960669dcc02cc",
+      "pins_sha256": "03129cc5fbdb19d83f1ff16bc7fb95e1ed615772098e8a823fdafe1e16a953fc",
+      "negative_controls_rejected": 12,
+      "metrics": {
+        "cycles": 37464,
+        "bytes": 420,
+        "frames": 51,
+        "drops": 0,
+        "errors": 0,
+        "goodput_mbps": 4.484304932735426,
+        "p99_us": 477.96,
+        "max_us": 485.96,
+        "polls": null
+      },
+      "policy": [
+        0,
+        0,
+        0
+      ],
+      "wire_bytes": {
+        "3": 345,
+        "4": 330
+      }
+    },
+    "pressure-urgency": {
+      "simulator": "Icarus Verilog version 12.0 (stable) ()",
+      "capture_sha256": "763fbad468a8dd57859029219a1de4c1b4109e0b4624a9f036d0d624f6225df7",
+      "pins_sha256": "fd048add35f8e7e0dd4f4906f257a075befa1e8cc9269c4fe20a2e5324006823",
+      "negative_controls_rejected": 12,
+      "metrics": {
+        "cycles": 51901,
+        "bytes": 420,
+        "frames": 39,
+        "drops": 0,
+        "errors": 0,
+        "goodput_mbps": 3.236931851024065,
+        "p99_us": 557.96,
+        "max_us": 563.96,
+        "polls": null
+      },
+      "policy": [
+        1,
+        1,
+        1
+      ],
+      "wire_bytes": {
+        "3": 100,
+        "4": 515
+      }
+    }
+  }
+}

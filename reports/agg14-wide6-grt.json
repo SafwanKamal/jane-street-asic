@@ -1,0 +1,104 @@
+{
+  "scope": "Step 40 initial global routing only. No detailed routing, extracted STA, DRC or signoff verdict.",
+  "moves_x_um": {
+    "port[2].store.macro": [
+      565.36,
+      475.44
+    ],
+    "port[3].store.macro": [
+      925.04,
+      1014.96
+    ]
+  },
+  "agg14a": {
+    "netlist_sha256": "23a4cf2b85947159cfdf59f93993eaaef100c1fbaa4bba3629109b657d4d38eb",
+    "report_sha256": "bbad0ed1fe00bf33d28f3e0bfc164d1d9c2d23106a72c3b332def125adbb7849",
+    "odb_sha256": "7dbb250ad28931ab70be5cb50d628ba85ce3a96fe86c3400fff6dad72a6a26a2",
+    "extra_iterations": 83,
+    "clock_ndr_disabled": [
+      "clk",
+      "clknet_0_clk",
+      "clknet_0_clk_regs",
+      "delaynet_3_clk",
+      "clknet_2_1_0_clk_regs",
+      "delaynet_4_clk",
+      "delaynet_2_clk"
+    ],
+    "wire_um": 3618532,
+    "layers": {
+      "Metal2": {
+        "capacity": 224195,
+        "demand": 137151,
+        "overflow": 14
+      },
+      "Metal3": {
+        "capacity": 284273,
+        "demand": 210191,
+        "overflow": 761
+      },
+      "Metal4": {
+        "capacity": 209385,
+        "demand": 29837,
+        "overflow": 5
+      },
+      "Total": {
+        "capacity": 717853,
+        "demand": 377179,
+        "overflow": 780
+      }
+    },
+    "post_cts_typical_only": {
+      "setup_ns": 3.64385,
+      "hold_ns": 0.243576,
+      "cell_area_um2": 567174
+    }
+  },
+  "wide6": {
+    "netlist_sha256": "23a4cf2b85947159cfdf59f93993eaaef100c1fbaa4bba3629109b657d4d38eb",
+    "report_sha256": "ac02cce2c8aa9fac0edf799f3409d794c806fee7a93fff316cd20083bac18f14",
+    "odb_sha256": "41deb92afd67fdc4679251c5e741d673dc7ba737ba56c0010a934388aeafacdb",
+    "extra_iterations": 15,
+    "clock_ndr_disabled": [],
+    "wire_um": 3067934,
+    "layers": {
+      "Metal2": {
+        "capacity": 224462,
+        "demand": 114641,
+        "overflow": 0
+      },
+      "Metal3": {
+        "capacity": 284015,
+        "demand": 199331,
+        "overflow": 0
+      },
+      "Metal4": {
+        "capacity": 209656,
+        "demand": 13451,
+        "overflow": 0
+      },
+      "Total": {
+        "capacity": 718133,
+        "demand": 327423,
+        "overflow": 0
+      }
+    },
+    "post_cts_typical_only": {
+      "setup_ns": 3.55484,
+      "hold_ns": 0.246269,
+      "cell_area_um2": 566882
+    }
+  },
+  "wire_saving_percent": 15.216,
+  "grid_check": {
+    "connected": [
+      "VPWR",
+      "VGND"
+    ],
+    "columns": [
+      "VPWR has 57 continuous Metal4 columns",
+      "VGND has 55 continuous Metal4 columns"
+    ],
+    "log_sha256": "bfd4f0e57403b8ede316cffcb7edfde4caaceb4c589d50f0228ce533528e413b",
+    "lef_sha256": "61fa1cd20405bd1e135e973165f8d0a73bf7d382d0a6abf26ef2587c8bb11966"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "netlist_sha256": "60ea6e573ab88884cc71734ffa46ec46bc5a869175ab6af1e7fd08d3be7e5c94",
+  "netlist_view": "06-yosys-synthesis",
+  "peer_sha256": "6ddedaaf3fd82170aecc3b6c0be548f6081d077937899f232126009f4daabc6b",
+  "scope": "Functional mapped models, no SDF. Matched captured results, not electrical qualification.",
+  "cases": {
+    "spi_registers": {
+      "rtl_sha256": "f6b0e62d2f762af4dc2cbed00f63eff3b252c2dc02da781923604e85fa833f8c",
+      "gate_sha256": "13d5ac6ff36feeaec6cf5f1cf06cae05d69c1599c9bf0383f0bdc4e036c87ba6",
+      "observations": {
+        "host_div": 50,
+        "trace": [
+          [
+            0,
+            0,
+            "0b00000000",
+            "0000ad1df2"
+          ],
+          [
+            1,
+            0,
+            "0b00000000",
+            "0000ad1df2"
+          ],
+          [
+            2,
+            1,
+            "0b00000000",
+            "0000ad1df2"
+          ],
+          [
+            3,
+            1,
+            "0b00000000",
+            "0000ad1df2"
+          ]
+        ]
+      }
+    },
+    "i2c_registers": {
+      "rtl_sha256": "e33e6292e6a17e0e6b9a190c8a7678958350e387b504828e6893c1d1a021914a",
+      "gate_sha256": "6832cc7ba4840ca91c89bcaccb3f1d00eb25c7a4c9b3a9ca85b69f43bc58c96f",
+      "observations": {
+        "host_div": 50,
+        "trace": [
+          [
+            "START",
+            144,
+            "A",
+            5,
+            "A",
+            "START",
+            145,
+            "A",
+            18,
+            "A",
+            52,
+            "A",
+            165,
+            "N",
+            "STOP"
+          ],
+          [
+            "START",
+            144,
+            "A",
+            5,
+            "A",
+            "START",
+            145,
+            "A",
+            18,
+            "A",
+            52,
+            "A",
+            165,
+            "N",
+            "STOP"
+          ],
+          [
+            "START",
+            144,
+            "N",
+            "STOP"
+          ]
+        ]
+      }
+    },
+    "spi_peripheral": {
+      "rtl_sha256": "175e74e23b184d1565462b308726aac021dbbb872728891cd3be38aa04ce813e",
+      "gate_sha256": "2d9d87c9563d59c52df3bb4ed1d59880480ead659bd231eb85eb44bc6b73e57d",
+      "observations": {
+        "host_div": 50,
+        "response": 42339
+      }
+    },
+    "i2c_peripheral": {
+      "rtl_sha256": "2ff066b166b3d73f757ff1418cbbe971c82bc68a0dee88a038673ab949cdc193",
+      "gate_sha256": "c6ebb2a9aaf0ae85d108ab66e34e0b5cdef739c7060a9e46fb5594f3214854d9",
+      "observations": {
+        "host_div": 50,
+        "response": [
+          138,
+          57
+        ]
+      }
+    },
+    "concurrent_bridge": {
+      "rtl_sha256": "ff0b34015e3909082ff043d18ce01660a0c81f8611433e87fd489664d7270c53",
+      "gate_sha256": "58ac77a2b268bc63254b0f183b76ded8685e663cb2533a6975b487785e061374",
+      "polls": 9,
+      "total_bytes": 246,
+      "frames": 60,
+      "drops": 0,
+      "matched_output_edges": 4368
+    },
+    "lease_and_abort": {
+      "rtl_sha256": "6bc152641efbe92eaf1f4ca8b5b58398b195199268c538ce0907b3ea4298b4c8",
+      "gate_sha256": "d2758da197776a8c413ff21984fb9c247a1e70f21130db32a1562c1f40b9b743",
+      "observations": {
+        "host_div": 50,
+        "released": true
+      }
+    }
+  }
+}

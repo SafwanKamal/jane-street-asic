@@ -1,0 +1,12 @@
+# Allocation unit (dispatch v4) k-induction proof for Obligations 1-4 in urgency mode (alloc_mode=1):
+# 1. Existing safety, locks, provenance, exact chunk length, seq/sent_bytes.
+# 2. Work conservation: grant within P clocks whenever an output needs a chunk and has a ripe candidate.
+# 3. Starvation freedom: eligible candidate granted within wait_max + P (= 21) grants to its output.
+# 4. Coalescing bound: queued byte's port becomes ripe within max_age clocks.
+read_verilog -formal -DDISPATCH_FORMAL -DALLOC_MODE1_FORMAL src/dispatch.v
+prep -top dispatch -flatten
+async2sync
+chformal -lower
+memory_map
+opt_clean
+sat -verify -prove-asserts -set-assumes -tempinduct -maxsteps 4 -set-at 1 rst_n 0 -show-ports

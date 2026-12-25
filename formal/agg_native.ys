@@ -1,0 +1,22 @@
+# Compare native behavior against the exact pre-profile agg13a link RTL.
+# Only profile is fixed. TX bytes corresponding to inactive phase words may
+# still change. Both arbitrary target traffic and timer controls remain free.
+read_verilog experiments/agg14/agg13_reference.v
+rename agg_link gold
+read_verilog src/agg_link.v
+rename agg_link gate
+proc
+cd gold
+add -input phases 32
+cd ..
+cd gate
+delete -input w:profile
+connect -set profile 1'b0
+cd ..
+opt_clean
+equiv_make gold gate both
+hierarchy -top both
+opt_clean
+equiv_simple
+equiv_induct
+equiv_status -assert

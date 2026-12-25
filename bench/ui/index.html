@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>AGG14 · Bench</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232f45d4'/%3E%3Cpath d='M5 22h6V10h7v12h4v-7h5' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a id="skip" class="skip" href="#bench">Skip to main content</a>
+
+<header class="top">
+  <h1><svg viewBox="0 0 44 20" aria-hidden="true"><path d="M1 17h9V3h11v14h6V9h7v8h9"/></svg>AGG14 <span>Bench</span></h1>
+  <nav class="views" aria-label="View">
+    <button id="view-bench" type="button" aria-pressed="true">Benchmarks</button>
+    <button id="view-sensors" type="button" aria-pressed="false">Sensors</button>
+  </nav>
+  <dl id="ident" class="ident"></dl>
+  <p id="link" class="link" data-state="wait">Connecting</p>
+</header>
+
+<div id="banner" class="banner" role="alert" hidden></div>
+
+<div class="frame">
+  <nav class="cases" aria-labelledby="cases-h">
+    <h2 id="cases-h">Test cases</h2>
+    <div id="cases" role="radiogroup" aria-labelledby="cases-h"></div>
+  </nav>
+
+  <main id="bench" tabindex="-1">
+    <section id="control" class="control" aria-labelledby="case-name">
+      <div class="control-text">
+        <h2 id="case-name">Waiting for the runner</h2>
+        <p id="case-desc"></p>
+        <p id="case-facts" class="facts"></p>
+      </div>
+      <div class="control-run">
+        <button id="run" type="button" aria-disabled="true" aria-describedby="run-note">Run case</button>
+        <p id="run-note"></p>
+      </div>
+      <p id="run-error" class="run-error" role="alert" hidden></p>
+    </section>
+    <div id="result"></div>
+  </main>
+
+  <aside class="side" aria-label="Run history and event log">
+    <section class="history" aria-labelledby="runs-h">
+      <h2 id="runs-h">Runs <span id="runs-n"></span></h2>
+      <div id="runs"></div>
+    </section>
+    <section class="events" aria-labelledby="log-h">
+      <h2 id="log-h">Event log <span id="log-n"></span></h2>
+      <ol id="log" tabindex="0" aria-labelledby="log-h"></ol>
+    </section>
+  </aside>
+</div>
+<main id="sensors" tabindex="-1" aria-labelledby="sensor-title" hidden>
+  <section class="control">
+    <div class="control-text">
+      <h2 id="sensor-title">Reading sensor data</h2>
+      <p id="sensor-detail"></p>
+      <p id="sensor-facts" class="facts"></p>
+    </div>
+    <p id="sensor-badge" class="sensor-badge"></p>
+  </section>
+  <p id="sensor-note" class="note" hidden></p>
+  <div id="sensor-empty" class="blank" hidden></div>
+  <div id="sensor-data" hidden>
+    <div id="sensor-numbers" class="pair"></div>
+    <section class="block">
+      <div class="block-head"><h3>XYZ raw counts</h3><p id="sensor-readout" class="soft readout"></p></div>
+      <div id="sensor-plot" class="plot" role="slider" tabindex="0" aria-label="XYZ samples by elapsed time"></div>
+      <details id="sensor-table"><summary>Show samples as a table</summary><div class="scroll" tabindex="0" role="region" aria-label="Sample table"><table>
+        <thead><tr><th scope="col">Elapsed (s)</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th><th scope="col">Temperature (°C)</th></tr></thead>
+        <tbody id="sensor-rows"></tbody></table></div></details>
+    </section>
+  </div>
+</main>
+<p id="say" class="sr" role="status"></p>
+<noscript>This page needs JavaScript to read results from the bench runner.</noscript>
+</body>
+</html>

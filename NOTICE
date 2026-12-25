@@ -1,0 +1,13 @@
+Six-port programmable interface aggregator (AGG14 competition design)
+Copyright 2026 Safwan Kamal
+
+This project uses the Tiny Tapeout IHP Verilog template (Apache-2.0):
+https://github.com/TinyTapeout/ttihp-verilog-template/tree/3b87b05b738e62103995470f655c4d218d6407fb
+Project adaptations include the top-level interface, project metadata,
+configuration constraints, Makefile and testbench. See LICENSES/TinyTapeout.txt.
+
+The SRAM integration files in tools/tt_sram come from the Tiny Tapeout
+CMOS5L SRAM example (Apache-2.0):
+https://github.com/TinyTapeout/ttihp-cmos5l-sram-example/tree/15ac9bc8560384d1ca7b24e5df0b7b82357d98db
+See tools/tt_sram/LICENSE and the original file notices, including Ken Pettit,
+LibreLane Contributors and Efabless Corporation.

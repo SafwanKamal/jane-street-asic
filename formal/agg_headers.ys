@@ -1,0 +1,19 @@
+# Extract the real shared grant delay, cutting at dispatch's metadata outputs.
+read_verilog -formal src/agg_top.v
+proc
+delete t:agg_transaction t:dispatch t:port_ctl t:port_pins t:wire_engine t:port_store t:wide_out t:host_port t:alloc_policy
+expose -input tt_um_safwankamal_agg/start_seq tt_um_safwankamal_agg/start_len
+expose tt_um_safwankamal_agg/header_seq tt_um_safwankamal_agg/header_len_m1
+opt_clean -purge
+read_verilog -formal src/port_ctl.v src/wide_out.v
+proc
+expose port_ctl/h0_len port_ctl/h1 port_ctl/h2_hi wide_out/h0 wide_out/h1 wide_out/h2 */phase */capture_header */pend
+read_verilog -formal formal/agg_headers.v
+hierarchy -top agg_headers
+proc
+flatten
+opt -full
+async2sync
+chformal -lower
+opt_clean
+sat -verify -prove-asserts -set-assumes -tempinduct -maxsteps 8 -set-at 1 rst_n 0 -show-ports

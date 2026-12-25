@@ -1,0 +1,289 @@
+{
+  "scope": "DIV=50 digital peers and mapped area. No SDF, board measurements or physical signoff.",
+  "gate_tier": null,
+  "gate_netlist_sha256": null,
+  "mapped": {
+    "area_um2": "452134.342800",
+    "reset_flip_flops": 3517,
+    "srams": 6,
+    "nl_sha256": "23a4cf2b85947159cfdf59f93993eaaef100c1fbaa4bba3629109b657d4d38eb"
+  },
+  "baseline": {
+    "area_um2": "449195.733000",
+    "reset_flip_flops": 3516,
+    "srams": 6,
+    "nl_sha256": "c97613863ca76dc0bb3d9dedbc7197b711a167bb9ad71ac5c46a2771e48a243e"
+  },
+  "rtl": {
+    "port_ctl.v": "bd3ae75c349c26eb8efcf266ed2e5b3312ae0cddf5351cffd58a6da097bba29b",
+    "dispatch.v": "81286dc84a92e69665d672c7ef662d78f6028534537303bb2be6adcd1985311c",
+    "agg_steps.v": "670ca2fb1bffd44cc07c2886294465f4533b43ad822d4ca38d8d1837576f876a",
+    "wire_engine.v": "3df2aae2d176b74711f9bd34b99be0fc8558d097884c835a3ff506fa8e54e4e2",
+    "agg_top.v": "00a431ae6e73eda5d59a1ce9f6f030341278e5d59364b28e6976c8edcb686da9",
+    "agg_link.v": "3316316ec9a8afdf5dfc7b59bee10f913ce5d2556cbe5ae8060159f0f12c7e6d",
+    "host_port.v": "e6e1d539ca5de93f95149b4065b251b4cd929e19b94eae7be0c3dd5aab053655",
+    "port_store.v": "39d396763bfa141c3cd61ab8672e1f7877af4d9c998f495777c57993b1d40f3d",
+    "port_pins.v": "f0030dc53ad421d4bee5c289715c93c2b6f7ab813c29dddfc385c262075ce4eb",
+    "agg_transaction.v": "2fa3ea878f0d9ba5d30f8b2e3660aa2c3727bbb2f6fc37b96bd1381ffda51faf",
+    "wide_out.v": "c9c01754565937235a4b781e117dcf3d79307fb0a15b6a471663dce78838ed21"
+  },
+  "proof_log_sha256": {
+    "agg_transaction": "49bf8d3feb58e4b1d74355ea524dd96ff67aef0db716ea331a9462bdc82000c3",
+    "agg_rx": "1b5dede755a013586348ee49038e635434799b8a51e313f7460656be944b180f",
+    "agg_headers": "42240105feda35260583add2bcec671e2dd2035f59b9ba35fabf4a02f1ce8dd5",
+    "host_swap": "b0bf761852741809eee13f16a729e946c255c2aa865f344ca70101009a257d25",
+    "dispatch": "287a010a8cf18e72850eb84899cf0d3c41bf8221d8a4f33eb5b19053e855fe9d",
+    "alloc_policy": "0827c09ffce73271714930b078cd0900dcb8572f38e8db6662792bdc8efd9542",
+    "agg_native": "184a9744829c2c48a183bbe54b9b338a30e6fdf0df391e830203575cda3fad1e",
+    "agg_phase_safety": "3f642d9a92cc8c11344c24e8cf14e45efeeb6c67dcde019f368cbe187fc1defd"
+  },
+  "legacy_clocks": 6578013,
+  "legacy_mutants": 19,
+  "matrix": {
+    "total": 1538,
+    "rejected": 127,
+    "max_extra_clocks": 0
+  },
+  "trials": {
+    "mixed_width_turnaround": {
+      "observed": [
+        [
+          0,
+          0,
+          [
+            [
+              37,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "310b7a0405"
+        ],
+        [
+          1,
+          0,
+          [
+            [
+              37,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "310b7a0405"
+        ],
+        [
+          2,
+          1,
+          [
+            [
+              37,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "310b7a0405"
+        ],
+        [
+          3,
+          1,
+          [
+            [
+              37,
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "310b7a0405"
+        ]
+      ],
+      "rtl_sha256": "e2e8a647809d218e515211195f9f65f4345255755e270c6e84194cfe05209930"
+    },
+    "reselect": {
+      "observed": [
+        [
+          [
+            [
+              48,
+              [
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "1a54fe530190"
+        ],
+        [
+          [
+            [
+              28,
+              [
+                0,
+                0,
+                0,
+                0
+              ]
+            ]
+          ],
+          "172401"
+        ]
+      ],
+      "rtl_sha256": "75285787ee80296043a008d57172da8178b9f05be06ba80ddae1d807fc958cda"
+    },
+    "phase_poll": {
+      "observed": {
+        "polls": 7,
+        "bytes": 14,
+        "chunks": 14,
+        "drops": 0,
+        "edges": 672
+      },
+      "rtl_sha256": "89f2c93e3ebdfb7d11f9c1dc3953997f67e715d845c19393b065218f64fcc57a"
+    },
+    "phase_rejection": {
+      "observed": {
+        "refused": 4,
+        "locked": true
+      },
+      "rtl_sha256": "457fea7772edf07eed8b86bc1c74dcb1015397b4ff8404e99ad045d657542c89"
+    },
+    "standard": {
+      "observed": [
+        [
+          "START",
+          144,
+          "A",
+          5,
+          "A",
+          "START",
+          145,
+          "A",
+          18,
+          "A",
+          52,
+          "A",
+          165,
+          "N",
+          "STOP"
+        ],
+        [
+          "START",
+          144,
+          "A",
+          5,
+          "A",
+          "START",
+          145,
+          "A",
+          18,
+          "A",
+          52,
+          "A",
+          165,
+          "N",
+          "STOP"
+        ],
+        [
+          "START",
+          144,
+          "N",
+          "STOP"
+        ]
+      ],
+      "rtl_sha256": "e33e6292e6a17e0e6b9a190c8a7678958350e387b504828e6893c1d1a021914a"
+    },
+    "open_words": {
+      "observed": [
+        [
+          [
+            "START",
+            144,
+            "A",
+            2748,
+            "A",
+            "START",
+            145,
+            "A",
+            3841,
+            "A",
+            1707,
+            "A",
+            291,
+            "N",
+            "STOP"
+          ],
+          "010fab062301"
+        ],
+        [
+          [
+            "START",
+            22,
+            "A",
+            51901,
+            "A",
+            2,
+            "N",
+            "STOP"
+          ],
+          "bdca02"
+        ],
+        [
+          [
+            "START",
+            1,
+            "A",
+            39847,
+            "A",
+            1,
+            "N",
+            "STOP"
+          ],
+          "01"
+        ]
+      ],
+      "rtl_sha256": "011c5007343f3054bcaf1ec89ecd6a0cb8fa859bea4ba2ee3de3cded2634ab4f"
+    },
+    "open_failures": {
+      "observed": [
+        [
+          2,
+          [
+            "START",
+            144,
+            "A",
+            2748,
+            "N",
+            "STOP"
+          ]
+        ],
+        [
+          3,
+          [
+            "START"
+          ]
+        ]
+      ],
+      "rtl_sha256": "a2e6848e791a9d6778af69471e2cc507bf05c5008c0a0e00db000f9cdfb45ab4"
+    }
+  }
+}

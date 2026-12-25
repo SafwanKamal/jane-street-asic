@@ -1,0 +1,243 @@
+{
+  "scope": "Pre-placement synthesis and functional RTL. No extracted timing, DRC, gate simulation or board qualification.",
+  "mapping": {
+    "agg12b": {
+      "area_um2": "450735.440400",
+      "reset_flip_flops": 3562,
+      "srams": 6,
+      "nl_sha256": "39b7bca4eb068b244036ce592c59b8723a55c2ed61fab95ae9e33e13e29592c8"
+    },
+    "agg13-probe1": {
+      "area_um2": "451950.899400",
+      "reset_flip_flops": 3532,
+      "srams": 6,
+      "nl_sha256": "8b286464cec612a90599cead08b82ad71ef762ba4b5573ea9b421df1c9a6c132"
+    },
+    "agg13-probe2": {
+      "area_um2": "451099.832400",
+      "reset_flip_flops": 3532,
+      "srams": 6,
+      "nl_sha256": "6bebd0e68da72fe7454312809b38f48675c57c0b72504089dca0916cf496a372"
+    },
+    "agg13-probe3": {
+      "area_um2": "449195.733000",
+      "reset_flip_flops": 3516,
+      "srams": 6,
+      "nl_sha256": "c97613863ca76dc0bb3d9dedbc7197b711a167bb9ad71ac5c46a2771e48a243e"
+    },
+    "agg13a": {
+      "area_um2": "449195.733000",
+      "reset_flip_flops": 3516,
+      "srams": 6,
+      "nl_sha256": "c97613863ca76dc0bb3d9dedbc7197b711a167bb9ad71ac5c46a2771e48a243e"
+    }
+  },
+  "delta_um2": "-1539.707400",
+  "delta_percent": -0.3416,
+  "rtl_sha256": {
+    "agg_link": "85bc8a805b78957b816a67afd5f1b6674ccb451b0283ec7ba9ca064908da1564",
+    "agg_steps": "670ca2fb1bffd44cc07c2886294465f4533b43ad822d4ca38d8d1837576f876a",
+    "agg_transaction": "e2b317e84b8abda797aeec944bcba4330c385f314ece58ad0e0225ac94bcc0a5",
+    "agg_top": "00a431ae6e73eda5d59a1ce9f6f030341278e5d59364b28e6976c8edcb686da9",
+    "port_ctl": "bd3ae75c349c26eb8efcf266ed2e5b3312ae0cddf5351cffd58a6da097bba29b",
+    "port_store": "39d396763bfa141c3cd61ab8672e1f7877af4d9c998f495777c57993b1d40f3d",
+    "dispatch": "81286dc84a92e69665d672c7ef662d78f6028534537303bb2be6adcd1985311c",
+    "wire_engine": "3df2aae2d176b74711f9bd34b99be0fc8558d097884c835a3ff506fa8e54e4e2",
+    "port_pins": "f0030dc53ad421d4bee5c289715c93c2b6f7ab813c29dddfc385c262075ce4eb",
+    "wide_out": "c9c01754565937235a4b781e117dcf3d79307fb0a15b6a471663dce78838ed21",
+    "host_port": "e6e1d539ca5de93f95149b4065b251b4cd929e19b94eae7be0c3dd5aab053655"
+  },
+  "lockstep_clocks": {
+    "SPI controller": 1748150,
+    "SPI target": 1602451,
+    "I2C controller": 1618598,
+    "I2C target": 1608814
+  },
+  "legacy_tests": 22,
+  "detected_mutants": [
+    "spi-sample-late",
+    "spi-first-edge-sample",
+    "spi-min-rate",
+    "spi-wide-count",
+    "spi-period",
+    "spi-stale-store",
+    "spi-stale-cursor",
+    "spi-lost-high-byte",
+    "spi-no-overrun",
+    "spi-joins-mid-frame",
+    "i2c-live-timer-step",
+    "i2c-no-arbitration",
+    "i2c-read-length",
+    "i2c-ack-last-byte",
+    "i2c-no-timeout",
+    "i2c-any-address",
+    "i2c-cut-byte-pointer",
+    "i2c-pointer-stored",
+    "i2c-nack-ignored"
+  ],
+  "induction_log_sha256": {
+    "agg_transaction": "bd80f6afbb5ef2cf57e86c7b0c599fac314a6d26f01f9707ebccb8924d92609f",
+    "agg_rx": "4d8fb0194d80b07a716844df3bb28e0a365542b2f574b0a7af550780f61f10e0",
+    "agg_headers": "dcaa356f043fa1f09e48b0802493bd061ee09d8deb3581c10fb5ba93f189efed",
+    "host_swap": "d312d1b03f3d3a51320850582d76800a1e0f67d571475fe21411567c6b7e1a56",
+    "dispatch": "18847528c46f5cc9dfbbd26a130853af8df1622510d5a41be2d746e2a809de9f",
+    "alloc_policy": "dc50243f32aefa75ec1c20a987c5fc1b7886987e00ad15e39c09756a8d60e695"
+  },
+  "rtl_div8": {
+    "agg_steps": [
+      "bytecode_i2c",
+      "bytecode_spi",
+      "pulse_response",
+      "script_bounds"
+    ],
+    "agg_shift": [
+      "boundaries",
+      "matrix"
+    ],
+    "agg_transaction": [
+      "concurrent_bridge",
+      "i2c_peripheral",
+      "i2c_registers",
+      "lease_and_abort",
+      "spi_peripheral",
+      "spi_registers",
+      "switched_sensors"
+    ],
+    "agg": [
+      "auto_policy_pause_and_recovery",
+      "auto_repeated_bursts",
+      "compact_diagnostics",
+      "failure_timestamp",
+      "framed_loopback",
+      "mid_stream_bank_swap",
+      "register_map_no_overlap",
+      "three_to_three",
+      "wide_aggregation",
+      "wide_allocator_comparison"
+    ],
+    "agg_heldout": [
+      "dshot150",
+      "keyscan_response",
+      "midi_messages",
+      "shift_and_latch"
+    ],
+    "agg_ls_token": [
+      "play_token"
+    ]
+  },
+  "pulse_capture_sha256": "10da7c39a5c76e74bae8b511c1aa2e7e0e71c7119832c3dde30a73e1e5765f6a",
+  "native_div50_matching_agg12b_sha256": {
+    "concurrent_bridge": "b53caab95fecbaf1831e69403fdf3c8ffedec763a8a1561cbbb18455562d4393",
+    "i2c_peripheral": "2ff066b166b3d73f757ff1418cbbe971c82bc68a0dee88a038673ab949cdc193",
+    "i2c_registers": "e33e6292e6a17e0e6b9a190c8a7678958350e387b504828e6893c1d1a021914a",
+    "lease_and_abort": "6bc152641efbe92eaf1f4ca8b5b58398b195199268c538ce0907b3ea4298b4c8",
+    "spi_peripheral": "175e74e23b184d1565462b308726aac021dbbb872728891cd3be38aa04ce813e",
+    "spi_registers": "f6b0e62d2f762af4dc2cbed00f63eff3b252c2dc02da781923604e85fa833f8c",
+    "switched_sensors": "5943fd9f727fcc9d0f97c8ae4a24a2f6daf24f2c22147a8888d6351e40116f0f"
+  },
+  "programs_matched_div8_div50": [
+    "bytecode_i2c",
+    "bytecode_spi",
+    "pulse_response",
+    "script_bounds"
+  ],
+  "timed_reply_standalone": {
+    "reply": "PASS bytes=256 even=128 odd=128 clamped=512 unclamped=512 silent_odd=1024 clamp_lat=4..4 width=353..353 release=357..357 neg=8 full_timeout=0 cycles=2129615",
+    "soak": "PASS bytes=256 even=128 odd=128 clamped=512 unclamped=512 silent_odd=1024 clamp_lat=4..4 width=353..353 release=357..357 neg=8 full_timeout=1 cycles=4224388"
+  },
+  "reply_inputs_sha256": {
+    "src/agg_steps.v": "670ca2fb1bffd44cc07c2886294465f4533b43ad822d4ca38d8d1837576f876a",
+    "test/agg_reply_tb.v": "d4a2ba460142572f15d898c61ca9235b52cf2cd84a371b222b0061890143a789",
+    "test/targets/agg_reply.py": "539053e10ebec44bc32584fb691f5130f6f258ba1afa4c46ec5e511596fc3f50",
+    "live/steps.py": "0bdf07f39d844f3122c3983d064231ad947414bdd2429d4e8ca730c82066c259"
+  },
+  "polling_boundary": [
+    "PASS stalled polling period=0",
+    "PASS stalled polling period=1",
+    "PASS stalled polling period=255",
+    "PASS error suppression and role rejection"
+  ],
+  "pulse_trace": [
+    [
+      83,
+      172,
+      [
+        [
+          4,
+          353
+        ],
+        [
+          4,
+          353
+        ],
+        [
+          4,
+          353
+        ],
+        [
+          4,
+          353
+        ]
+      ],
+      "ca"
+    ],
+    [
+      198,
+      57,
+      [
+        [
+          4,
+          353
+        ],
+        [
+          4,
+          353
+        ],
+        [
+          4,
+          353
+        ],
+        [
+          4,
+          353
+        ]
+      ],
+      "63"
+    ],
+    [
+      82,
+      255,
+      [],
+      "4a"
+    ]
+  ],
+  "humidity_div50": {
+    "host_div": 50,
+    "tier": "rtl",
+    "trace": [
+      [
+        1228820,
+        "022b00f320",
+        [
+          55.5,
+          24.3
+        ]
+      ],
+      [
+        1228820,
+        "02a680365e",
+        [
+          67.8,
+          -5.4
+        ]
+      ],
+      [
+        1228820,
+        "022b00f321",
+        null
+      ]
+    ]
+  },
+  "humidity_peer_sha256": "4d1973dfbefb91e79a4dd99bd798c632abd441a88434a942bf1d25e6d19566da",
+  "humidity_program_source_sha256": "0bdf07f39d844f3122c3983d064231ad947414bdd2429d4e8ca730c82066c259"
+}

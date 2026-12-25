@@ -1,0 +1,15 @@
+{
+  "pool_sha256": "29672e013a36ff4f0fc0860e79a1f6d1ca8f59a30a1a3e2b67a2b56fb7064193",
+  "beacon": {
+    "round": 6746725,
+    "randomness": "bb097a01e816108308e6a18f7a5b2ec806f4a3ae79eba0c3410270d0d1b91f02",
+    "signature": "8ed9e42ff10ab916f588d50420d4d7e8605826b664bd6b38e2a3a8e9466551bfe3d27cfc5abfccf7061b920bf799e4ae0fba92c732efe50a8a2c1727acfb94939f9415145023d2890ef7f71c5a19ea099f131903bf914d4a256dc668d83f2dcb",
+    "previous_signature": "90b3a017b11223a5f802f79dde71381928beb0a67a426ba9acddcd4dc0fb593590359b11ad61d05264517911c220e37018c45f68bc5b03bcf97c91af870fead4c4c5598ab33f61409cc0e4b7c63084f71d9824495bdc146acbec676e63cf9e51"
+  },
+  "selected": [
+    "DShot150 throttle frame including checksum",
+    "74HC595 byte writes with separate latch pulse",
+    "MIDI DIN note on and note off",
+    "TM1638 key scan response, LSB-first read phase only"
+  ]
+}

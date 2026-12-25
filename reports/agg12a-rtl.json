@@ -1,0 +1,38 @@
+{
+  "scope": "agg12a 50 MHz RTL, host DIV=8. USB is precompiled fixed-token playback only.",
+  "tests": {
+    "agg": {
+      "passed": 10,
+      "xml_sha256": "2fd7e1950f24517a089ad7ca22a13a6fe05afead3cc2fabf305a0ff0c2de32da"
+    },
+    "agg_change": {
+      "passed": 1,
+      "xml_sha256": "d8b331c420b690ae4d84981d2cfb899bec92870a32c787fca6ca2211078a1bd8"
+    },
+    "agg_heldout": {
+      "passed": 4,
+      "xml_sha256": "e3b49c2cd8bf4766b71bb41c93f9783dda842b7b6e633bbe9c3dea42bcbf50a0"
+    },
+    "agg_ls_token": {
+      "passed": 1,
+      "xml_sha256": "70078b4e8aaf9359fad4ca2be73563d85237750d039bff2032cd03903f16c8fe"
+    },
+    "agg_paced": {
+      "passed": 1,
+      "xml_sha256": "8f4ea4372873d21cbd25ed9e61e3e753e079818b0647cf606c70adbb3fbfacd3"
+    },
+    "agg_pressure": {
+      "passed": 4,
+      "xml_sha256": "264b13c4d870aa2a39bc535eb6ca24a82db1af750dc453be7193a981c28f345c"
+    },
+    "agg_shift": {
+      "passed": 2,
+      "xml_sha256": "285760a7714b5e7073796a7712647594cd50c2c173b33ef42d8ea98a3bdf2383"
+    },
+    "agg_transaction": {
+      "passed": 7,
+      "xml_sha256": "0b094df51d95e5279573fec2bac5cd6d493480128cb93e5847c48b65f97b7413"
+    }
+  },
+  "matched_synthesis_ls_capture_sha256": "cc7eb7218665c3c3f161cb6f852ce55bd267002f3637fe481d700c82ba2db969"
+}
