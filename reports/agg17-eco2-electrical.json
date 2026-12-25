@@ -1,0 +1,291 @@
+{
+  "scope": "STOP_RX, 50 MHz nominal-RC extracted STA at three PVT corners. SPEF wire capacitances exclude pin loads; use STA for limits. Not LVS, GDS DRC, SDF or silicon.",
+  "builds": {
+    "agg17-stop1-route": {
+      "sha256": {
+        "checks": {
+          "nom_fast_1p32V_m40C": "cc928005ab9943a44bbe3b7ca85caec089026f6dcdad390c8dfaae39ba877ade",
+          "nom_typ_1p20V_25C": "efccda5f3994b9dc9bd011d9eecb40f4a6a39ba2ba19396063f7d64f045343d0",
+          "nom_slow_1p08V_125C": "acc29968d9ea01f1ff18790c27f2338d0ec13108d58ad30a2842ef7993c0133a"
+        },
+        "sta": "083dc80723a910e02800cd01de1b46d9e1c5748cc305712cfe7c113328530c61",
+        "spef": "a69d25cf6a28645104808105330cda5d25516f6e847636bc1bf569cf66edc093",
+        "routed_def": "860e4e9ca883f364563284a92dfbeda05ebe71b3f6e54d078f89fae9cdd1c854",
+        "filled_netlist": "9ea55523d1b381e534f63ace1c3cfdb72b76c1f1dccff4634788ccd4bab18535"
+      },
+      "checks": {
+        "route__drc_errors": 0,
+        "antenna__violating__nets": 0,
+        "antenna__violating__pins": 0,
+        "design__critical_disconnected_pin__count": 0,
+        "route__wirelength": 2822209,
+        "design__instance__utilization__stdcell": 0.638232,
+        "timing__setup_vio__count": 0,
+        "timing__hold_vio__count": 0
+      },
+      "slack": {
+        "nom_fast_1p32V_m40C": {
+          "setup_ns": 3.932175585329024,
+          "hold_ns": 0.1250052319261515
+        },
+        "nom_typ_1p20V_25C": {
+          "setup_ns": 3.161101692102062,
+          "hold_ns": 0.34865489260312776
+        },
+        "nom_slow_1p08V_125C": {
+          "setup_ns": 0.9926140190751864,
+          "hold_ns": 0.7172851404748579
+        }
+      },
+      "electrical_counts": {
+        "slew": 6,
+        "cap": 2,
+        "fanout": 1
+      },
+      "failing_nets": {
+        "_11473_": {
+          "ANTENNA_8/A": [
+            "slew"
+          ],
+          "_35085_/Y": [
+            "slew"
+          ],
+          "_35088_/A2": [
+            "slew"
+          ]
+        },
+        "_22150_": {
+          "_48625_/Y": [
+            "slew"
+          ],
+          "_48626_/A": [
+            "slew"
+          ],
+          "_53568_/A": [
+            "slew"
+          ]
+        },
+        "net11469": {
+          "wire11470/X": [
+            "capacitance"
+          ]
+        },
+        "net11752": {
+          "wire11753/X": [
+            "capacitance"
+          ]
+        },
+        "net288": {
+          "fanout288/X": [
+            "fanout"
+          ]
+        }
+      }
+    },
+    "agg17-eco1": {
+      "sha256": {
+        "checks": {
+          "nom_fast_1p32V_m40C": "b65274278db21f4ea7d5bbf8113391944ceb3212776d5b3f81c5b2711752fe55",
+          "nom_typ_1p20V_25C": "572417b6c5323303197e5065c14a8e2827755549928cb3ad23da2c7a8dabb0a1",
+          "nom_slow_1p08V_125C": "05a78429bbc14c5b71d30783608407a84093baeffaa79e523b16a9f5b1909ad6"
+        },
+        "sta": "b0ceb4265694208ef19d8a1678f65f4357cadccce8e0576e9fc13f6ae84c3ddc",
+        "spef": "438e2334b6b47d0ed2ce3293e18da80dedc94bf02a321b2f3fd2932e3dabf0c6",
+        "routed_def": "4a5c75f38bb3845716d73ed52e819ddb7fb491f1f6bf3a82fa2f51d0252907e0",
+        "filled_netlist": "eab34014aebc5131e23edb4d8b856f15235e6986595e90b5aeb969da8dfe4dd9"
+      },
+      "checks": {
+        "route__drc_errors": 0,
+        "antenna__violating__nets": 0,
+        "antenna__violating__pins": 0,
+        "design__critical_disconnected_pin__count": 0,
+        "route__wirelength": 2824638,
+        "design__instance__utilization__stdcell": 0.638366,
+        "timing__setup_vio__count": 0,
+        "timing__hold_vio__count": 0
+      },
+      "slack": {
+        "nom_fast_1p32V_m40C": {
+          "setup_ns": 3.668393692645183,
+          "hold_ns": 0.10817291812915425
+        },
+        "nom_typ_1p20V_25C": {
+          "setup_ns": 2.8732759207385117,
+          "hold_ns": 0.3637000803468426
+        },
+        "nom_slow_1p08V_125C": {
+          "setup_ns": 0.5805294187460497,
+          "hold_ns": 0.739836213233437
+        }
+      },
+      "electrical_counts": {
+        "slew": 13,
+        "cap": 1,
+        "fanout": 1
+      },
+      "failing_nets": {
+        "_04185_": {
+          "_56231_/Y": [
+            "slew"
+          ],
+          "_56331_/A": [
+            "slew"
+          ],
+          "_59964_/B": [
+            "slew"
+          ]
+        },
+        "_06091_": {
+          "_60502_/Y": [
+            "slew"
+          ],
+          "wire11951/A": [
+            "slew"
+          ]
+        },
+        "_12386_": {
+          "_36238_/Y": [
+            "fanout"
+          ]
+        },
+        "_19292_": {
+          "_45162_/Y": [
+            "slew"
+          ],
+          "_45163_/B2": [
+            "slew"
+          ]
+        },
+        "_19922_": {
+          "_45864_/Y": [
+            "slew"
+          ],
+          "_45866_/A2": [
+            "slew"
+          ]
+        },
+        "_25513_": {
+          "_53557_/Y": [
+            "slew"
+          ],
+          "wire246/A": [
+            "slew"
+          ]
+        },
+        "net12285": {
+          "wire12286/X": [
+            "capacitance"
+          ]
+        },
+        "port\\[3\\].store.din\\[10\\]": {
+          "_42126_/Y": [
+            "slew"
+          ],
+          "hold4889/A": [
+            "slew"
+          ]
+        }
+      }
+    },
+    "agg17-eco2": {
+      "sha256": {
+        "checks": {
+          "nom_fast_1p32V_m40C": "b8740ef909698f011e1ba0be8b825d4aebb684b36e01a0e9ad53a7442a565649",
+          "nom_typ_1p20V_25C": "48e116fb3b779cafdfef02474df118a003a1a53e18286e416ae3de4aa76cdc0d",
+          "nom_slow_1p08V_125C": "89a970c99ff4ca0be6431e20191864ae958afdf0f1a07c2aaa23b05a43e20e3f"
+        },
+        "sta": "74a302c17a2b7a4b12e2dd6df439facf3aae2c25058b0222be9557903bccad19",
+        "spef": "e835f7074adf6461fee125c224b0e36a7970f8bb4cd0ffd4e7c8814e4795f70c",
+        "routed_def": "9ace068d6005ea35eb81a320c8cc7414e012944d28a8486bd0b685c1e3f291c9",
+        "filled_netlist": "005a642a9636cdc73f0bdd3e3cb7cf2995009c6165ed8fc6e98b965cd6b73d3a"
+      },
+      "checks": {
+        "route__drc_errors": 0,
+        "antenna__violating__nets": 0,
+        "antenna__violating__pins": 0,
+        "design__critical_disconnected_pin__count": 0,
+        "route__wirelength": 2820907,
+        "design__instance__utilization__stdcell": 0.638351,
+        "timing__setup_vio__count": 0,
+        "timing__hold_vio__count": 0
+      },
+      "slack": {
+        "nom_fast_1p32V_m40C": {
+          "setup_ns": 3.9361688356169324,
+          "hold_ns": 0.1250236616288815
+        },
+        "nom_typ_1p20V_25C": {
+          "setup_ns": 3.1653853767414266,
+          "hold_ns": 0.3486762088858035
+        },
+        "nom_slow_1p08V_125C": {
+          "setup_ns": 1.0006413758594652,
+          "hold_ns": 0.7212080026210146
+        }
+      },
+      "electrical_counts": {
+        "slew": 0,
+        "cap": 0,
+        "fanout": 0
+      },
+      "failing_nets": {}
+    }
+  },
+  "local_splits": {
+    "_11473_": {
+      "original_wire_pf": 0.212904,
+      "upstream_wire_pf": 0.0015285,
+      "downstream_wire_pf": 0.0637478,
+      "target": "slew",
+      "site_dbu": [
+        884640,
+        264600,
+        "FS"
+      ]
+    },
+    "_22150_": {
+      "original_wire_pf": 0.205381,
+      "upstream_wire_pf": 0.000534978,
+      "downstream_wire_pf": 0.0820216,
+      "target": "slew",
+      "site_dbu": [
+        1107840,
+        419580,
+        "N"
+      ]
+    },
+    "net11469": {
+      "original_wire_pf": 0.355068,
+      "upstream_wire_pf": 0.212496,
+      "downstream_wire_pf": 0.150199,
+      "target": "capacitance",
+      "site_dbu": [
+        915840,
+        483840,
+        "FS"
+      ]
+    },
+    "net11752": {
+      "original_wire_pf": 0.356498,
+      "upstream_wire_pf": 0.135077,
+      "downstream_wire_pf": 0.215854,
+      "target": "capacitance",
+      "site_dbu": [
+        1082880,
+        487620,
+        "N"
+      ]
+    },
+    "net288": {
+      "original_wire_pf": 0.192674,
+      "upstream_wire_pf": 0.211348,
+      "downstream_wire_pf": 0.0404399,
+      "target": "fanout",
+      "site_dbu": [
+        672000,
+        291060,
+        "N"
+      ]
+    }
+  }
+}

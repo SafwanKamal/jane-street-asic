@@ -1,4 +1,6 @@
-# Programmable N-to-M interface aggregator
+# AGG17 programmable N-to-M interface aggregator
+
+See [AGG17 configuration](agg17.md) for the RMII endpoint, event triggers, mixed SPI/I²C jobs and graceful receiver shutdown.
 
 ## How it works
 
@@ -10,7 +12,7 @@ The six engines run [assembled programs](../programs.py). One shared [transactio
 
 ## How to test
 
-From the repository root, run `uv run --locked python test/run.py agg_transaction` with Icarus Verilog installed. The digital peers send requests through real RTL pins and check register reads, replies and traffic during reconfiguration. The [benchmark](../bench/README.md) adds multiport routing, throttling and corrupted-capture checks. See the [physical build status](agg14-routing.md) before using the design.
+From the repository root, run `uv run --locked python test/run.py agg_transaction` with Icarus Verilog installed. The digital peers send requests through real RTL pins and check register reads, replies and traffic during reconfiguration. The [benchmark](../bench/README.md) adds multiport routing, throttling and corrupted-capture checks. See the [physical build status](../README.md#physical-status) before using the design.
 
 ## External hardware
 
@@ -22,4 +24,4 @@ The interface, project metadata and test scaffold follow the [Tiny Tapeout IHP t
 
 ### AI disclosure
 
-The project owner proposed the programmable bridge, heterogeneous striping and assembler integration. On 15 December 2026, OpenAI Codex helped design the instruction format, queues and reconfiguration rules. It wrote RTL, host software, programs, formal properties, testbenches, the optional FPGA fixture, local build scripts and documentation. It also set up the Windows and WSL tools, ran simulations and physical implementation, and analyzed the results. Codex also implemented the six-engine extension, memory options and PC compiler, programmed the Nexys over volatile JTAG and checked digital captures. Codex researched peripheral workloads and implemented the response instructions, timing extension, CRC, register-bank reuse, host analysis and associated tests. No fabricated ASIC was tested.
+The project owner proposed the programmable bridge, heterogeneous striping and assembler integration. On 15 December 2026, OpenAI Codex helped design the instruction format, queues and reconfiguration rules. It wrote RTL, host software, programs, formal properties, testbenches, the optional FPGA fixture, local build scripts and documentation. It also set up the Windows and WSL tools, ran simulations and physical implementation, and analyzed the results. Codex also implemented the six-engine extension, memory options and PC compiler, programmed the Nexys over volatile JTAG and checked digital captures. Codex researched peripheral workloads and implemented the response instructions, timing extension, CRC, register-bank reuse, host analysis and associated tests. AI assistance also covered AGG17 integration, testing, physical repair and release preparation. No fabricated ASIC was tested.

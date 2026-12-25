@@ -1,44 +1,37 @@
-# Six-port programmable interface aggregator
+# AGG17 ECO2 · Six-port programmable interface aggregator
 
-AGG14c is a [Jane Street Protocol Emulator ASIC Competition](https://blog.janestreet.com/protocol-emulator-asic-competition/) design for **8×4 Tiny Tapeout IHP SG13CMOS5L tiles at 50 MHz**. A host loads wire programs, assigns input flows and selects eligible outputs. Hardware then schedules transfers, tracks sequence numbers and checks frame integrity. It can combine multiple inputs, distribute one flow over several outputs or translate protocols in parallel.
+A programmable N→M interface aggregator for the [Jane Street Protocol Emulator ASIC Competition](https://blog.janestreet.com/protocol-emulator-asic-competition/). The target is **50 MHz on 8×4 Tiny Tapeout IHP SG13CMOS5L tiles**. A host loads the programs and routes. Hardware handles wire timing, buffering, scheduling and integrity checks.
 
-[How it works](docs/info.md) · [Registers](docs/aggregator-regs.md) · [Scheduler](docs/aggregator-alloc.md) · [Phase controller](docs/agg14.md) · [Layout](docs/agg14-routing.md)
+[AGG17 programming guide](docs/agg17.md) · [Register map](docs/aggregator-regs.md) · [Scheduler](docs/aggregator-alloc.md) · [AGG14c fallback](https://github.com/SafwanKamal/jane-street-asic/tree/agg14c)
+
+## What AGG17 adds
+
+- **Mixed-bus jobs:** Run SPI and I²C reads in either order from one 16-byte program. Trigger the job from a GPIO edge or a validated packet, without host intervention between phases.
+- **Local Ethernet:** Lease two ports to a full-duplex RMII MAC. A physical link requires an external PHY. The chip handles frame checks and publishes validated payloads.
+- **Result dispatch and shutdown:** Account for committed bytes during SRAM refills. A single `STOP_RX` request lets a raw or framed receiver finish at a byte boundary and drain accepted data.
 
 ## Try it without hardware
 
-Install [uv](https://docs.astral.sh/uv/) and put Icarus Verilog (`iverilog` and `vvp`, tested with version 12) on PATH. Run these commands from the repository root. The lockfile selects the Python 3.12 environment.
+Install [uv](https://docs.astral.sh/uv/) and Icarus Verilog (`iverilog` and `vvp` on PATH). Run from the repository root:
 
 ```sh
-uv run --locked python test/run.py agg_phase_matrix
+uv run --locked python test/run.py agg_mixed
+uv run --locked python test/run.py agg_mixed_reverse
+uv run --locked python test/run.py agg_stop_rx
 uv run --locked python test/run.py agg_transaction
-uv run --locked yowasp-yosys formal/agg_phase_safety.ys
+uv run --locked yowasp-yosys formal/agg_transaction.ys
 ```
 
-The matrix checks 1,538 phase lists, including 127 intentional rejections. The seven transaction tests exercise SPI and I²C controllers and peripherals, concurrent forwarding, sensor changes and abort handling. Run `uv run --locked python test/run.py --help` for other targets.
+The mixed tests exercise both bus orders with digital peers. The stop tests cover raw and framed input. See `uv run --locked python test/run.py --help` for other targets. Earlier [AGG14 benchmark results](bench/README.md) describe that revision, not AGG17 silicon.
 
-For an interactive experiment, run `uv run --locked python bench/serve.py` and open [AGG14 Bench](http://127.0.0.1:8714/). Select **AUTO · throttle** to see the scheduler react to congestion, then **Integrity audit** to check whether the scorer detects damaged captures. This runs [RTL simulation](bench/README.md), not a connected board.
+## Physical status
 
-## What was verified
+[AGG17 ECO2 extraction](reports/agg17-eco2-electrical.json) met the 50 MHz target at three nominal-RC corners, with worst setup/hold slack of **+1.001/+0.125 ns**. The archived run passed 23 routed functional tests, ten local Tiny Tapeout prechecks and LVS. The [partial SDF replay](reports/agg17-eco2-sdf-raw.json) covers raw receiver shutdown only.
 
-- **Routed design:** [AGG14c extraction](reports/agg14c-extracted.json) gave worst setup/hold slack of +1.715/+0.0985 ns. Ten standard and [seven phase](reports/agg14c-phases-routed.json) routed functional tests, ten local Tiny Tapeout prechecks and LVS passed. **Strict Magic DRC still reports [219 SRAM contact markers](reports/agg14c-contacts.json).** This design is not signed off or fabricated.
-- **Continuous RTL simulation:** [45 million verified bytes](reports/agg14-stream-45m.json) across three inputs and three outputs in 30 simulated seconds of stimulus. Approximately 12 Mb/s including drain matched the offered payload rate; it is not a measured maximum or a silicon result.
-- **Reconfiguration:** The [transaction slot](docs/agg12.md), [bytecode interpreter](docs/agg13.md) and [phase lists](docs/agg14.md) support different transfer formats without rebuilding the chip. Check the documented capacity, timing and pin-ownership limits before connecting a peer.
+**Not signed off or fabricated.** Strict Magic DRC still reports [222 SRAM contact markers](reports/agg17-eco2-contacts.json). A vendor comparison does not waive these findings.
 
-The reports record earlier runs. They are not regenerated by the quick start. Historical experiments may require original build directories or earlier revisions. The [Nexys fixture](demo/nexys_sensors.v) is optional and separate from the ASIC.
+The [source manifest](rtl.sha256) identifies the 12 RTL inputs and project metadata. ECO2 is a [five-buffer physical repair](eco/branches.tcl), not a different RTL mode. The [build and replay instructions](docs/agg17.md#physical-build) distinguish the initial route from the repaired layout. The original routing database and PDK are not bundled.
 
-## Local physical build
+## License
 
-On x86-64 Linux or WSL with Git, uv, curl, dpkg-deb and Podman, choose a working directory outside the checkout. The setup downloads the pinned support tools, PDK and LibreLane image. Use a new run name for each build.
-
-```sh
-export IHP_HOME="$HOME/agg14-ihp"
-bash tools/ihp.sh setup
-bash tools/ihp.sh prepare config-check
-bash tools/ihp.sh build layout-check
-```
-
-Use [the staging script](tools/ihp.sh), not `info.yaml` alone. It adds SRAM views, defines, power-grid and timing hooks. `prepare` stages and hashes inputs only. `build` runs the physical flow and independent checks and returns a failure on a deferred Magic error. See [the physical results and limitations](docs/agg14-routing.md).
-
-## License and attribution
-
-Copyright 2026 Safwan Kamal. The original competition design is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE), the [Tiny Tapeout template license](LICENSES/TinyTapeout.txt), the [SRAM example license](tools/tt_sram/LICENSE) and the [AI disclosure](docs/info.md#ai-disclosure). External tools and PDKs are distributed separately under their own terms.
+Copyright 2026 Safwan Kamal. The AGG17 competition implementation published here is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE), the [Tiny Tapeout template license](LICENSES/TinyTapeout.txt), the [SRAM example license](tools/tt_sram/LICENSE) and the [AI disclosure](docs/info.md#ai-disclosure). External tools and PDKs retain their own terms.

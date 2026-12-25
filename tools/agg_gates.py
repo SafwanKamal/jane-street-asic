@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[1]
 TOP = "tt_um_safwankamal_agg"
 MODULE = "test_agg"
 SRAM = "RM_IHPSG13_1P_256x16_c2_bm_bist"
-RTL = ("agg_top.v", "agg_link.v", "agg_steps.v", "agg_transaction.v", "port_ctl.v", "wire_engine.v", "port_store.v",
+RTL = ("agg_top.v", "agg_mac.v", "agg_link.v", "agg_steps.v", "agg_transaction.v", "port_ctl.v", "wire_engine.v", "port_store.v",
        "dispatch.v", "host_port.v", "port_pins.v", "wide_out.v")
 
 
@@ -121,7 +121,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("build", type=Path, help="IHP build directory with runs/wokwi/final/nl")
     parser.add_argument("--netlist", type=Path, help="netlist to use instead of the build's final one")
-    parser.add_argument('--trial', choices=('heldout', 'change', 'pressure', 'paced', 'transaction', 'ls_token', 'steps', 'humidity', 'phases', 'framed_phases'),
+    parser.add_argument('--trial', choices=('heldout', 'change', 'pressure', 'paced', 'transaction', 'ls_token', 'steps', 'humidity', 'phases', 'framed_phases', 'mac', 'mac_bridge', 'event_profiles', 'event_packet', 'event_abort', 'event_i2c', 'events', 'mixed_wire', 'mixed', 'mixed_reverse', 'stop_rx'),
                         help='extra qualification on this revision, separate from the 10 standard tests')
     parser.add_argument('--trial-sha256', help='required SHA-256 of the selected mapped netlist for --trial')
     parser.add_argument('--policy', type=int, choices=(0, 1, 2),
@@ -194,6 +194,17 @@ def main():
             helpers += ['test/test_agg_transaction.py', 'live/steps.py']
         if args.trial in ('phases','framed_phases'):
             helpers += ['test/test_agg_transaction.py', 'live/phases.py']
+        if args.trial == 'mixed_reverse':
+            helpers.append('test/test_agg_mixed.py')
+        if args.trial == 'mixed_wire':
+            helpers.append('test/test_agg_event_i2c.py')
+        if args.trial in ('event_i2c','mixed_wire'):
+            helpers.append('test/test_agg_event_profiles.py')
+        if args.trial in ('event_profiles', 'event_packet', 'event_abort', 'event_i2c', 'events', 'mixed_wire'):
+            helpers += ['test/test_agg_phases.py', 'live/phases.py', 'live/steps.py']
+        if args.trial in ('mac_bridge', 'event_profiles', 'event_packet', 'event_abort', 'event_i2c', 'events', 'mixed_wire', 'mixed', 'mixed_reverse'):
+            helpers += ['test/test_agg_mac.py', 'test/test_agg_transaction.py',
+                        'live/transactions.py', 'tools/agg_pin_audit.py']
         if args.trial == 'paced':
             helpers.append('test/test_agg_pressure.py')
         if args.trial == 'heldout':

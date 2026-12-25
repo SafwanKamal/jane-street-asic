@@ -47,12 +47,15 @@ module port_pins (
 
     // Live configuration mirror for peer modules (gang_mode, etc.)
     output wire [47:0] port_cfg,
-    output wire [31:0] ext_cfg
+    output wire [31:0] ext_cfg,
+    output wire        event_pin
 );
     // -------------------------------------------------------------------------
     // 1. Shared two-flop input synchronizers (one per physical input pad)
     // -------------------------------------------------------------------------
     reg [6:0] ui_sync1,  ui_sync2;
+    // Passive event tap on the existing two-flop UI4 input synchronizer.
+    assign event_pin = ui_sync2[4];
     reg [7:0] uio_sync1, uio_sync2;
 
     always @(posedge clk) begin

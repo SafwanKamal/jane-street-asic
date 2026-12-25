@@ -2,7 +2,7 @@
 # timing, UART waveform, or downstream service assumptions are needed here.
 read_verilog -formal src/port_ctl.v
 proc
-expose port_ctl/phase port_ctl/swap_pending port_ctl/swap_req port_ctl/rx_ovf port_ctl/rx_c1_fire port_ctl/rx_reset port_ctl/was_busy
+expose port_ctl/phase port_ctl/swap_pending port_ctl/swap_req port_ctl/rx_ovf port_ctl/rx_c1_fire port_ctl/rx_reset port_ctl/was_busy port_ctl/stop_pending port_ctl/stop_req
 read_verilog -formal formal/agg_rx.v
 hierarchy -top agg_rx
 proc

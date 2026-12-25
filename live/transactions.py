@@ -1,5 +1,5 @@
 """Transaction descriptors. The same writes drive AggHost or simulation."""
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 
 @dataclass(frozen=True)
@@ -22,9 +22,34 @@ class Transaction:
             yield 0xf8, self.data[offset:offset + 8]
         yield 0x30, bytes((self.control,))
 
-    def arm(self, host):
+    def listen(self, host, *, ethernet=False, gpio=False):
+        """Execute this preloaded controller operation on validated MAC RX or UI4 rise.
+
+        No data from the packet is executed. At most one extra request can wait.
+        The caller must opt in to the event source and separately configure the
+        MAC, publication queue and output route. STOP is command 4, release 0x30=0.
+        """
+        if not isinstance(ethernet, bool) or not isinstance(gpio, bool) or not (ethernet or gpio):
+            raise ValueError('select ethernet and/or gpio')
+        if self.control & 0x50:
+            raise ValueError('use a one-shot controller descriptor without a polling period')
+        mask = int(ethernet) | int(gpio) << 1
+        if ethernet and host.read(0x16, 1)[0] & 0xa0 != 0xa0:
+            raise RuntimeError('enable Ethernet receive first')
+        replace(self, control=self.control | 0x10).arm(host, _events=mask)
+        host.write(0x35, [1])
+        if not host.read(0xef, 1)[0] & 0x80:
+            raise RuntimeError('event listener not armed; inspect slot status')
+
+    def arm(self, host, *, _events=0):
         if host.read(0x36, 1)[0] & 0xc8:
             raise RuntimeError('release the previous slot before arming')
+        # AGG1 is shared with earlier silicon. Never issue START in event
+        # mode unless the mask sticks: older chips would loop continuously.
+        if host.read(0xee, 1)[0] != _events:
+            host.write(0xee, [_events])
+            if host.read(0xee, 1)[0] != _events:
+                raise RuntimeError('event selection not supported by this revision')
         scripted = bool(self.skip & 0xc0)
         if scripted or not self.control & 0x20:
             # Do not take over another port's extension or let CS fall
@@ -44,6 +69,8 @@ class Transaction:
             # native transfer with bytecode or a phase list as its payload.
             if scripted and addr == 0xf4 and host.read(0xf4, 1)[0] != self.skip:
                 raise RuntimeError('transaction programs not supported by this revision')
+        if _events and host.read(0xee, 1)[0] != _events:
+            raise RuntimeError('event selection lost while arming; START not issued')
         if host.read(0x30, 1)[0] != self.control or host.read(0x36, 1)[0] & 16:
             raise RuntimeError('slot or pins unavailable; check extension ownership, wide output and stream role')
 

@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 work=$(mktemp -d "${IHP_HOME:-$HOME/jane-street-asic}/stream-XXXXXX")
 echo "Continuous pin test: $work"
 image=$(grep '^export image=' tools/ihp.sh | cut -d= -f2-)
-cp src/{agg_top,agg_link,agg_steps,agg_transaction,port_ctl,wire_engine,port_store,dispatch,host_port,port_pins,wide_out}.v "$work/"
+cp src/{agg_top,agg_mac,agg_link,agg_steps,agg_transaction,port_ctl,wire_engine,port_store,dispatch,host_port,port_pins,wide_out}.v "$work/"
 python3 bench/stream.py prepare "$work/long" "$@"
 cp bench/stream.cpp "$work/long/"
 podman run --rm -i --network=none --pull=never -v "$work:/runbench" -w /runbench "$image" sh -s <<'SH'

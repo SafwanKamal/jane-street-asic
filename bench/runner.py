@@ -20,7 +20,7 @@ from tools.agg_pin_audit import audit_case, reconstruct_lane_bytes, parse_lane_f
 CLOCK = 50_000_000
 SEED = 0x53
 STORE = ROOT / 'sim_build' / 'bench-runs'
-CHIP = ['src/' + n + '.v' for n in 'agg_top agg_link agg_steps agg_transaction port_ctl wire_engine port_store dispatch host_port port_pins wide_out'.split()]
+CHIP = ['src/' + n + '.v' for n in 'agg_top agg_mac agg_link agg_steps agg_transaction port_ctl wire_engine port_store dispatch host_port port_pins wide_out'.split()]
 RTL = CHIP + ['demo/mmcm_sim.v', 'bench/nexys_bench.v', 'bench/fixture.v', 'bench/tb.v']
 INPUTS = RTL + ['bench/runner.py', 'examples/uart/receiver.py', 'live/protocol.py', 'programs.py', 'tools/agg_pin_audit.py']
 DEFINES = ['-D' + n for n in 'FABRIC_LONG FABRIC_STREAM_RX FABRIC_BANKS FABRIC_SHARED_STORE AGG_SENSOR_FIXTURE'.split()]

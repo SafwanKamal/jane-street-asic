@@ -3,7 +3,8 @@
 // Programmable N->M interface aggregator. Six symmetric ports, a framed UART
 // host port and four assignable extension pins. See docs/aggregator.md and
 // docs/aggregator-regs.md. Requires FABRIC_LONG FABRIC_STREAM_RX
-// FABRIC_SHARED_STORE FABRIC_BANKS; ports 0 and 1 add FABRIC_ETH when AGG_ETH is defined.
+// FABRIC_SHARED_STORE FABRIC_BANKS. agg15 includes the runtime Ethernet MAC.
+// AGG_ETH/FABRIC_ETH are legacy standalone experiment options, not required.
 `ifndef AGG_FRAMED_PORTS
 `define AGG_FRAMED_PORTS 6'b111111
 `endif
@@ -43,6 +44,7 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
     wire slot_active, slot_spi, slot_use5, slot_program;
     wire [P-1:0] slot_ready, slot_push, slot_routes, slot_lock;
     wire [7:0] slot_payload, slot_rdata;
+    wire slot_staging, slot_commit, slot_mixed, i2c_connect;
     wire [1:0] slot_io, slot_oe, slot_cs;
     wire [31:0] ext_config;
     wire [47:0] native_config;
@@ -140,6 +142,31 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
     // The flow of a chunk is fixed at grant. Outputs read it from dispatch.
     wire [3*P-1:0] o_flow;
 
+    // The on-chip MAC leases the first ganged pair, not the SPI/I2C slot.
+    // The ordinary engine roles must be zero. G1 selects a simultaneous
+    // receive/transmit pair, G2 permits receive-only service on the same pins.
+    wire mac_active, mac_receive, mac_take, mac_tx_busy;
+    wire [5:0] queue_empty;
+    wire mac_mark, mac_commit, mac_rollback, mac_push;
+    wire [7:0] mac_payload, mac_rdata;
+    wire [2:0] mac_pins, mac_flow;
+    wire mac_conflict = wr && mac_active && (a < 2 || a == 8'h10 || a == 8'h11 ||
+        a==8'h38 || a==8'h39 || a[7:4]==4'ha ||
+        (a>=6 && a<=9 && bus_wdata[2:1]==0));
+    wire mac_free = role_all[15:0]==0 && !eng_busy[0] && !eng_busy[1] &&
+        ext_config[2:1]!=0 && ext_config[10:9]!=0 && ext_config[18:17]!=0 && ext_config[26:25]!=0;
+    // No replacement grant on the final payload handshake. The on-wire
+    // frame still has padding, FCS and IFG after the final queue pop.
+    wire [47:0] sched_eligible = {eligible[47:16],mac_tx_busy ? 8'd0 : eligible[15:8],eligible[7:0]};
+    agg_mac mac(.clk(clk),.rst_n(rst_n),.wr(wr),.addr(a),.wdata(bus_wdata),.rdata(mac_rdata),
+        .free_pair(mac_free),.conflict(mac_conflict),.empty(&queue_empty[1:0]),
+        .gang(native_config[6:5]),.active(mac_active),.receive(mac_receive),.flow(mac_flow),
+        .sense(eng_sense[2:0]),.pins(mac_pins),.mark(mac_mark),.commit(mac_commit),
+        .rollback(mac_rollback),.push(mac_push),.payload(mac_payload),.ready(slot_ready[0]),
+        .grant(start_valid && start_out==1),.tx_flow(o_flow[5:3]),.header_seq(header_seq),
+        .header_len_m1(header_len_m1),.data(o_data[15:8]),.valid(o_valid[1]),.last(o_last[1]),
+        .take(mac_take),.tx_busy(mac_tx_busy));
+
     genvar k;
     generate for (k = 0; k < P; k = k + 1) begin : port
         wire [7:0] role, bank_status, fail_info;
@@ -163,6 +190,7 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
         wire [7:0] push_data;
         wire [8:0] stored, used;
         wire head_valid;
+        wire [1:0] head_count;
         wire [7:0] head;
         wire [7:0] tx_data, rx_data;
         wire tx_valid, tx_eof, rx_ready, tx_pop, rx_push, rx_eof, rx_bad;
@@ -180,6 +208,7 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
 `else
         assign engine_sense = eng_sense[3*k +: 2];
 `endif
+        wire port_wr = wr && !(k < 2 && mac_active);
         wire role_write = wr && a == 8'h10 + k;
         assign slot_ready[k] = push_ready;
 `ifdef AGG_ETH
@@ -194,8 +223,8 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
             .clk(clk), .rst_n(rst_n),
             // Any address in 0xA0+8k..0xA7+8k appends a program byte, because
             // host writes auto-increment the address within a frame.
-            .role_we(role_write && !slot_block), .prog_we(wr && a[7:3] == 5'h14 + k),
-            .ctl_we(wr && a == 8'h38 + k), .fail_clr(wr && a == 8'he8 + k),
+            .role_we(role_write && !slot_block && !mac_conflict), .prog_we(port_wr && a[7:3] == 5'h14 + k),
+            .ctl_we(port_wr && a == 8'h38 + k), .fail_clr(wr && a == 8'he8 + k),
             .rx_framed(rx_framed[k]), .wdata(bus_wdata), .swap_data(bus_swap_data),
             .tick_hi(ticks[31:8]),
             .role(role), .rejected(rejected), .overrun(overrun), .saw_bad(saw_bad),
@@ -214,6 +243,7 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
             .tx_data(tx_data), .tx_valid(tx_valid), .tx_eof(tx_eof), .rx_ready(rx_ready),
             .tx_pop(tx_pop), .rx_push(rx_push), .rx_bad_pulse(rx_bad), .rx_data(rx_data),
             .push(push), .push_data(push_data), .push_ready(push_ready), .room2(room2),
+            .queue_empty(queue_empty[k]),
             .mark(mark), .commit(commit), .rollback(rollback),
             .o_valid(o_valid[k]), .o_last(o_last[k]),
             .o_data(o_data[8*k +: 8]),
@@ -222,7 +252,9 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
         );
         // In wide mode, dispatch lane 4 belongs to the wide output and
         // lane 5 is never ready, so its engine port carries no chunk.
-        if (k == 4) begin : lane4
+        if (k == 1) begin : lane1
+            assign o_ready[k] = mac_active ? mac_take : port_ready;
+        end else if (k == 4) begin : lane4
             assign o_ready[k] = wide ? wide_ready : port_ready;
         end else if (k == 5) begin : lane5
             assign o_ready[k] = wide ? 1'b0 : port_ready;
@@ -267,26 +299,33 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
 `endif
         // Inject after the parser: store readiness depends on rollback, so
         // feeding the ready-qualified strobe into the parser creates a loop.
-        wire ingress = push || slot_push[k];
-        wire [7:0] ingress_data = slot_lock[k] ? slot_payload : push_data;
+        wire from_mac = k == 0 && mac_active;
+        // port_store accepts only the first mark while a region is open.
+        // A release before commit restores the ordinary parser rollback.
+        wire speculative = slot_lock[k] && slot_staging;
+        wire ingress = from_mac ? mac_push : push || slot_push[k];
+        wire [7:0] ingress_data = from_mac ? mac_payload : slot_lock[k] ? slot_payload : push_data;
         port_store store (
             .clk(clk), .rst_n(rst_n),
             .fetch(mem_fetch), .store(mem_store), .address(mem_address),
             .store_data(mem_data), .instruction(mem_word),
             .push(ingress), .push_data(ingress_data), .push_ready(push_ready),
-            .mark(mark), .commit(commit), .rollback(rollback), .used(used),
-            .pop(q_pop[k]), .head_valid(head_valid), .head(head), .stored(stored)
+            .mark(from_mac ? mac_mark : speculative ? !slot_commit : mark),
+            .commit(from_mac ? mac_commit : speculative ? slot_commit : commit),
+            .rollback(from_mac ? mac_rollback : !speculative && rollback), .used(used),
+            .pop(q_pop[k]), .head_valid(head_valid), .head_count(head_count),
+            .head(head), .stored(stored), .empty(queue_empty[k])
         );
         assign eng_busy[k] = busy;
         assign q_valid[k] = head_valid;
         assign q_head[8*k +: 8] = head;
-        // Bytes available: stored plus the head buffer's current byte.
-        assign q_count[9*k +: 9] = stored + {8'b0, head_valid};
+        // Scratch comparison: include both prefetched bytes on reserved result queues only.
+        assign q_count[9*k +: 9] = stored + {7'b0, slot_lock[k] ? head_count : {1'b0,head_valid}};
         // Free bytes, counting speculative framed bytes as used.
         assign q_free[9*k +: 9] = 9'd384 - used;
         assign q_push[k] = ingress && push_ready;
-        assign in_flow[3*k +: 3] = role[4:2];
-        assign in_enable[k] = role[7] && role[1:0] == 2'd1;
+        assign in_flow[3*k +: 3] = from_mac ? mac_flow : role[4:2];
+        assign in_enable[k] = from_mac ? mac_receive : role[7] && role[1:0] == 2'd1;
         assign role_all[8*k +: 8] = role;
         assign status_all[8*k +: 8] = {rx_image || tx_image, saw_bad, head_valid,
                                        overrun, mismatch, timed_out, fault, busy};
@@ -322,7 +361,7 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
         .o_first(o_first), .o_last(o_last), .o_flow(o_flow),
         .start_valid(start_valid), .start_out(start_out), .start_seq(start_seq),
         .start_len(start_len),
-        .eligible(eligible), .weight(weight), .chunk_max(chunk_max),
+        .eligible(sched_eligible), .weight(weight), .chunk_max(chunk_max),
         .alloc_mode(alloc_mode), .alloc_auto(alloc_auto), .policy_change(policy_change),
         .min_chunk(min_chunk), .max_age({max_age4, 2'b00}),
         .prio(prio), .q_push(q_push), .q_free(q_free),
@@ -342,7 +381,7 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
 
     // ---- Pins ------------------------------------------------------------
     wire [7:0] pin_rdata;
-    wire pin_reject;
+    wire pin_reject, event_pin;
     wire [6:0] pin_uo;
     wire [7:0] pin_uio, pin_oe;
     // Wide mode takes uo[4], uo[5], uio[4], uio[5] for data and uo[6] for
@@ -356,24 +395,29 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
     agg_transaction transactions (
         .clk(clk), .rst_n(rst_n), .wr(wr), .addr(a), .wdata(bus_wdata), .rdata(slot_rdata),
         .sense({ui_in[5],ui_in[6],uio_in[7:6]}), .conflict(slot_conflict),
+        .event_pin(event_pin), .packet_commit(mac_commit),
         .io_free(ext_config[18:16] == 7 && ext_config[26:24] == 7),
         .spi_free(!wide && ext_config[2:0] == 7 && ext_config[10:8] == 7),
+        .mixed_idle(!native_config[40] && ext_config[13]),
+        .mixed_active(slot_mixed), .i2c_connect(i2c_connect),
         .p5_free(role_all[47:40] == 0 && !eng_busy[5] && native_config[38:37] == 0),
         .routes(slot_routes), .ready(slot_ready), .locked(slot_lock),
         .active(slot_active), .spi_owned(slot_spi), .use5(slot_use5), .program_mode(slot_program),
-        .push(slot_push), .payload(slot_payload), .pad_data(slot_io), .pad_oe(slot_oe), .pad_cs(slot_cs));
+        .push(slot_push), .staging(slot_staging), .publish_commit(slot_commit), .payload(slot_payload), .pad_data(slot_io), .pad_oe(slot_oe), .pad_cs(slot_cs));
     assign uo_out[6:0] = wide ? {wide_valid, wide_data[3:2], pin_uo[3:0]} :
-        {slot_spi ? slot_cs[1] : pin_uo[6], slot_use5 ? slot_cs[0] : pin_uo[5], pin_uo[4:0]};
+        {slot_spi ? slot_cs[1] : pin_uo[6], slot_mixed ? i2c_connect : slot_use5 ? slot_cs[0] : pin_uo[5], pin_uo[4:0]};
     assign uio_out = {slot_active ? slot_io : pin_uio[7:6], wide ? wide_data[1:0] : pin_uio[5:4], pin_uio[3:0]};
     assign uio_oe = {slot_active ? slot_oe : pin_oe[7:6], wide ? 2'b11 : pin_oe[5:4], pin_oe[3:0]};
     wire pin_write = wr && a <= 8'h09;
+    wire [17:0] routed_pins = {eng_pins[17:6],mac_active ? mac_pins : eng_pins[5:3],eng_pins[2:0]};
+    wire [17:0] routed_oe = {eng_oe[17:6],mac_active ? 3'b111 : eng_oe[5:3],eng_oe[2:0]};
     port_pins pins (
         .clk(clk), .rst_n(rst_n),
-        .eng_pins(eng_pins), .eng_oe(eng_oe), .eng_busy(eng_busy), .eng_sense(eng_sense),
+        .eng_pins(routed_pins), .eng_oe(routed_oe), .eng_busy(eng_busy), .eng_sense(eng_sense),
         .ui_in(ui_in[6:0]), .uio_in(uio_in),
         .uo_out(pin_uo), .uio_out(pin_uio), .uio_oe(pin_oe),
-        .port_cfg(native_config), .ext_cfg(ext_config),
-        .cfg_we(pin_write && !slot_block), .cfg_addr(a[3:0]), .cfg_wdata(bus_wdata),
+        .port_cfg(native_config), .ext_cfg(ext_config), .event_pin(event_pin),
+        .cfg_we(pin_write && !slot_block && !mac_conflict), .cfg_addr(a[3:0]), .cfg_wdata(bus_wdata),
         .cfg_rdata(pin_rdata), .cfg_reject(pin_reject)
     );
 
@@ -405,6 +449,8 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
         else if (a[7:3] == 5'h07 && a[2:0] < P) bus_rdata = bank_status_all[8*a[2:0] +: 8];   // 0x38
         else if (a[7:3] == 5'h08 && a[2:0] < P) bus_rdata = status_all[8*a[2:0] +: 8];        // 0x40
         else if (a[7:3] == 5'h09 && a[2:0] < P) bus_rdata = fill_all[8*a[2:0] +: 8];          // 0x48
+        else if (a == 8'h16 || a == 8'h17 || a == 8'h1e || a == 8'h1f ||
+                 a == 8'h52 || a == 8'h53 || a == 8'h5e || a == 8'h5f) bus_rdata = mac_rdata;
         else if (a == 8'h50) bus_rdata = host_errors;
         else if (a == 8'h51) bus_rdata = {7'b0, pin_reject};
         else if (a[7:2] == 6'h15)
@@ -421,7 +467,7 @@ module tt_um_safwankamal_agg #(parameter DIV = `AGG_HOST_DIV) (
         else if (a >= 8'hd0 && a < 8'he8)
             bus_rdata = fail_tick_all[{fail_tick_port, fail_tick_byte, 3'b000} +: 8];         // 0xD0..0xE7
         else if (a[7:3] == 5'h1d && a[2:0] < P) bus_rdata = fail_info_all[8*a[2:0] +: 8];     // 0xE8..0xED
-        else if (a[7:3] == 5'h06 || a >= 8'hf4) bus_rdata = slot_rdata;
+        else if (a[7:3] == 5'h06 || a >= 8'hf4 || a[7:1] == 7'h77) bus_rdata = slot_rdata;
         else if (a == 8'hf0) bus_rdata = "A";
         else if (a == 8'hf1) bus_rdata = "G";
         else if (a == 8'hf2) bus_rdata = "G";

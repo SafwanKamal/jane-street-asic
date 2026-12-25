@@ -1,0 +1,6 @@
+read_verilog -formal -DAGG_MAC_FORMAL src/agg_mac.v
+prep -top agg_mac
+async2sync
+chformal -lower
+opt_clean
+sat -verify -prove-asserts -tempinduct -maxsteps 8 -set-at 1 rst_n 0 -show-ports

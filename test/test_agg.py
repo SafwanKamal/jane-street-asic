@@ -920,7 +920,7 @@ async def wide_allocator_comparison(dut):
 def _eval_addr_cond(expr, **env):
     """Evaluate a Verilog address predicate over `a` (0..255)."""
     s = re.sub(r"&&\s*!eng_busy\[[^\]]+\]", "", expr)
-    s = re.sub(r"\bwr\s*&&\s*", "", s)
+    s = re.sub(r"\b(?:port_)?wr\s*&&\s*", "", s.replace('\n', ' '))
     s = re.sub(
         r"\ba\[(\d+):(\d+)\]",
         lambda m: f"((a >> {m.group(2)}) & {(1 << (int(m.group(1)) - int(m.group(2)) + 1)) - 1})",
@@ -987,7 +987,7 @@ def _check_agg_top_address_decode():
         else:
             record_writes(cond, _eval_addr_cond(cond, P=P, F=F))
 
-    for m in re.finditer(r"\.(\w+)\(\s*(wr\s*&&\s*[^)]+)\)", rtl):
+    for m in re.finditer(r"\.(\w+)\(\s*((?:port_)?wr\s*&&\s*[^)]+)\)", rtl):
         port_name, cond = m.group(1), m.group(2).strip()
         if re.search(r"\bk\b", cond):
             for k in range(P):
@@ -1004,7 +1004,10 @@ def _check_agg_top_address_decode():
                 record_writes(f'{name}{k}', _eval_addr_cond(cond, k=k))
         else:
             record_writes(name, _eval_addr_cond(cond))
-    record_writes('transaction', set(range(0x30, 0x36)) | {0xf4, 0xf5} | set(range(0xf7, 0x100)))
+    record_writes('transaction', set(range(0x30, 0x36)) | {0xee, 0xf4, 0xf5} | set(range(0xf7, 0x100)))
+    assert {0xee, 0xef} <= rb_seen.keys()
+    record_writes('MAC', {0x16, 0x17, 0x1e, 0x1f})
+    assert {0x16, 0x17, 0x1e, 0x1f, 0x52, 0x53, 0x5e, 0x5f} <= rb_seen.keys()
     return rb_seen, wr_seen
 
 
@@ -1025,6 +1028,7 @@ async def register_map_no_overlap(dut):
         (0x10, [0x01, 0x02, 0x03, 0x05, 0x06, 0x07]),                          # ROLE (run=0)
         (0x18, [0x11, 0x22, 0x33, 0x44, 0x55, 0x66]),                          # ELIG
         (0x20, [0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80]),              # WEIGHT
+        (0x1e, [0x45, 0x76]),                                                   # MAC local/peer IDs
         (0x28, [24]),                                                           # CHUNK_MAX
         (0x29, [0x2A]),                                                         # RX_FRAMED
         (0x2A, [0x01]),                                                         # WIDE_CFG

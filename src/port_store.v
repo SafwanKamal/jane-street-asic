@@ -32,7 +32,9 @@ module port_store #(parameter AW = 8, parameter BASE = 64) (
     input  wire        pop,
     output reg         head_valid,
     output reg  [7:0]  head,
-    output reg  [AW:0] stored
+    output reg  [AW:0] stored,
+    output wire        empty,
+    output wire [1:0]  head_count
 );
     localparam [AW:0] SLOTS = 2 * ((1 << AW) - BASE);
 
@@ -106,6 +108,13 @@ module port_store #(parameter AW = 8, parameter BASE = 64) (
     wire do_rollback = rollback && marked;
     wire do_commit = commit && !rollback && marked;
     assign used = stored + uncomm;
+    // Lease transitions must also exclude a byte in flight from RAM or
+    // waiting in the write stage, not just the scheduler's visible count.
+    assign empty = !marked && !staged && !reading && oc == 0 && stored == 0;
+    // A refill removes one or two committed bytes from stored immediately.
+    // Count them while RAM returns the word, then count the occupied head.
+    // The refill rule guarantees oc==0 during reading. Never count staged data.
+    assign head_count = reading ? {pair, !pair} : oc;
 
     wire engine = fetch || store;
     wire take = pop && oc != 0;

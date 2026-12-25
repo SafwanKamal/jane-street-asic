@@ -51,7 +51,7 @@ build() {
     cp -r "$repo"/{src,docs,programs.py} .
     cp "$repo/info.yaml" info.yaml
     local file
-    for file in src/agg_top.v src/agg_link.v src/agg_steps.v src/agg_transaction.v \
+    for file in src/agg_top.v src/agg_mac.v src/agg_link.v src/agg_steps.v src/agg_transaction.v \
                 src/port_ctl.v src/wire_engine.v src/port_store.v \
                 src/dispatch.v src/host_port.v src/port_pins.v src/wide_out.v; do
         { printf '`define %s\n' FABRIC_IHP_SRAM FABRIC_LONG FABRIC_STREAM_RX FABRIC_SHARED_STORE FABRIC_BANKS; \

@@ -1,4 +1,6 @@
-# Aggregator top level · registers and port controller · v0
+# Aggregator registers and port controller
+
+See [AGG17 extensions](agg17.md) for the runtime RMII MAC, mixed jobs, event registers and STOP_RX. Those definitions supersede earlier optional Ethernet modes below.
 
 Contract between `agg_top` (RTL), `live/agg_host.py` (host) and the
 reassembler. The [agg14 phase controller](agg14.md) uses the agg12 0x30–0x37 and 0xF4–0xFF ranges. Register 0xF4 bits 7:6 select 00 native, 01 phase list, 10 [bytecode](agg13.md), 11 invalid. Verify readback while disabled before enabling a program on a device that reports `AGG1`. Failover and retransmit are not implemented.
@@ -8,7 +10,7 @@ reassembler. The [agg14 phase controller](agg14.md) uses the agg12 0x30–0x37 a
 `agg_top` replaces `tt_um_safwankamal_fabric` behind the same Tiny Tapeout
 ports. It instantiates `host_port` (ui[7] RX, uo[7] TX, DIV 50), six
 `wire_engine` with `FABRIC_LONG FABRIC_STREAM_RX FABRIC_SHARED_STORE
-FABRIC_BANKS` (ports 0 and 1 also `FABRIC_ETH` when `AGG_ETH` is defined),
+FABRIC_BANKS`, a runtime `agg_mac` leasing ports 0 and 1,
 six `port_store`, one `dispatch`, one `port_pins`, six port controllers and one [shared transaction slot](agg12.md).
 `ena` gates nothing; `rst_n` resets everything.
 
@@ -28,7 +30,7 @@ six `port_store`, one `dispatch`, one `port_pins`, six port controllers and one 
 | 0x2D | MAX_AGE | RW | Urgency-mode age limit in units of 4 clocks |
 | 0x2E–0x2F | PRIO | RW | 2-bit priority class per flow (0x2E flows 0–3, 0x2F flows 4–7) |
 | 0x30–0x37 | TRANSACTION | RW | [Slot](agg12.md#registers-over-the-existing-crc-protected-uart): control, format, rate/address, lengths, command, status, RX count |
-| 0x38+k | PROG_CTL[k] | RW | W: `0x01` CLEAR active bank (normal), `0x02` CLEAR active bank (streaming), `0x11` CLEAR inactive bank (normal, allowed while busy), `0x12` CLEAR inactive bank (streaming, allowed while busy), `0x04` request atomic bank SWAP. R: `{0, rejected, stage_fault, stage_complete, stage_sel, swap_done, swap_pending, active_bank}` |
+| 0x38+k | PROG_CTL[k] | RW | W: `0x01` CLEAR active bank (normal), `0x02` CLEAR active bank (streaming), `0x11` CLEAR inactive bank (normal, allowed while busy), `0x12` CLEAR inactive bank (streaming, allowed while busy), `0x04` request atomic bank SWAP, `0x08` request STOP_RX. R: `{stop_pending, rejected, stage_fault, stage_complete, stage_sel, swap_done, swap_pending, active_bank}` |
 | 0x40+k | STATUS[k] | R | busy, fault, timed_out, mismatch, overrun, queue non-empty, rx_bad seen, program complete |
 | 0x48+k | FILL[k] | R | Queue bytes stored / 2, saturating at 255 |
 | 0x50 | HOST_ERR | R | Host UART framing/CRC error count |

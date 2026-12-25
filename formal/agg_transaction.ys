@@ -1,14 +1,17 @@
-# Prove the slot's arbitration and pin safety with arbitrary endpoint replies.
-# Removing the cores overapproximates all of their outputs; this is not a
-# proof of the protocol timing or of the bytes received by the peers.
-read_verilog -formal -DAGG_TRANSACTION_FORMAL src/agg_transaction.v
+# Check arbitration and pin safety using the real AGG17 interpreter. Its
+# lending and handoff signals must follow its FSM, not independent inputs.
+# Link responses and program bytes are arbitrary; no protocol timing claim.
+read_verilog -formal -mem2reg -DAGG_TRANSACTION_FORMAL src/agg_transaction.v src/agg_steps.v
 proc
-delete t:agg_link t:agg_steps
-expose -input agg_transaction/elapsed agg_transaction/link_stb agg_transaction/link_busy agg_transaction/link_done agg_transaction/link_error agg_transaction/dout agg_transaction/oe agg_transaction/cs agg_transaction/sck agg_transaction/scl_low agg_transaction/sda_low agg_transaction/link_tx agg_transaction/link_pos agg_transaction/link_rx agg_transaction/step_busy agg_transaction/step_done agg_transaction/step_emit agg_transaction/step_drive agg_transaction/step_select agg_transaction/select_low agg_transaction/step_data agg_transaction/step_oe agg_transaction/step_error agg_transaction/step_addr agg_transaction/step_rx agg_transaction/call_link
+delete t:agg_link
+expose -input agg_transaction/elapsed agg_transaction/link_stb agg_transaction/link_busy agg_transaction/link_done agg_transaction/link_error agg_transaction/dout agg_transaction/oe agg_transaction/cs agg_transaction/sck agg_transaction/scl_low agg_transaction/sda_low agg_transaction/link_tx agg_transaction/link_pos agg_transaction/link_rx agg_transaction/tx_byte
 delete -output agg_transaction/rdata agg_transaction/payload
+hierarchy -check -top agg_transaction
+flatten
 opt -full
 memory_map
 async2sync
 chformal -lower
 opt_clean -purge
-sat -verify -prove-asserts -tempinduct -maxsteps 8 -set-at 1 rst_n 0 -show-ports
+check -assert
+sat -verify -prove-asserts -tempinduct -maxsteps 10 -set-at 1 rst_n 0 -show-ports

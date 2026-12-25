@@ -11,7 +11,7 @@ def run(simulate, RTL, BUILD, subprocess):
 
 def run_agg(simulate, name, module):
     div = int(os.environ.get("AGG_HOST_DIV", "8"))
-    sources = ["src/agg_top.v", "src/agg_link.v", "src/agg_steps.v", "src/agg_transaction.v",
+    sources = ["src/agg_top.v", "src/agg_mac.v", "src/agg_link.v", "src/agg_steps.v", "src/agg_transaction.v",
                "src/port_ctl.v", "src/wire_engine.v", "src/port_store.v",
                "src/dispatch.v", "src/host_port.v", "src/port_pins.v", "src/wide_out.v"]
     simulate(sources, name if div == 8 else f"{name}-div{div}", [module], top="tt_um_safwankamal_agg",

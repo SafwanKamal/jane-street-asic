@@ -3,7 +3,7 @@ set root [file normalize [file join [file dirname [info script]] ..]]
 if {[file exists bench.dcp] || [file exists bench.bit]}  {error "Use a new build directory"}
 set_param general.maxThreads 4
 set sources [list $root/bench/nexys_bench.v $root/bench/fixture.v]
-foreach f {agg_top agg_transaction agg_link agg_steps port_ctl wire_engine port_store dispatch host_port port_pins wide_out} {
+foreach f {agg_top agg_mac agg_transaction agg_link agg_steps port_ctl wire_engine port_store dispatch host_port port_pins wide_out} {
     lappend sources $root/src/$f.v
 }
 set options {}

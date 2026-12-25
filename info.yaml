@@ -10,6 +10,7 @@ project:
   top_module: "tt_um_safwankamal_agg"
   source_files:
     - "agg_top.v"
+    - "agg_mac.v"
     - "agg_link.v"
     - "agg_steps.v"
     - "agg_transaction.v"

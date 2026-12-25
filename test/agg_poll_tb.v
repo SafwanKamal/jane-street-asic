@@ -11,7 +11,7 @@ module agg_poll_tb;
     wire [1:0] data, oe, cs;
     wire active, spi, use5, program_mode;
     agg_transaction dut(.clk(clk),.rst_n(rst_n),.wr(wr),.addr(addr),.wdata(value),
-        .rdata(result),.sense(4'hf),.spi_free(1'b1),.io_free(1'b1),.p5_free(1'b1),
+        .rdata(result),.sense(4'hf),.event_pin(1'b0),.packet_commit(1'b0),.spi_free(1'b1),.io_free(1'b1),.p5_free(1'b1),
         .routes(6'h01),.ready(ready),.conflict(1'b0),.active(active),.spi_owned(spi),
         .use5(use5),.program_mode(program_mode),.locked(locked),.push(push),
         .payload(payload),.pad_data(data),.pad_oe(oe),.pad_cs(cs));

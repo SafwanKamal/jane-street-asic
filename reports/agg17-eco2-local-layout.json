@@ -1,0 +1,26 @@
+{
+  "scope": "Post-DRT",
+  "control_def_sha256": "860e4e9ca883f364563284a92dfbeda05ebe71b3f6e54d078f89fae9cdd1c854",
+  "def_sha256": "9ace068d6005ea35eb81a320c8cc7414e012944d28a8486bd0b685c1e3f291c9",
+  "unchanged_original_cells": 50373,
+  "added_buffers": 5,
+  "added_antenna_cells": 1,
+  "endpoints_match": true,
+  "signal_nets": 50203,
+  "unrelated_nets": 50193,
+  "unrelated_route_text_changes": 401,
+  "rerouted_examples": [
+    "_00005_",
+    "_00391_",
+    "_01309_",
+    "_01329_",
+    "_01869_",
+    "_02164_",
+    "_02309_",
+    "_02730_",
+    "_03004_",
+    "_03022_",
+    "_03028_",
+    "_03057_"
+  ]
+}

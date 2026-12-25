@@ -105,6 +105,13 @@ def configure():
             # The y coordinates and pin-face orientations never change.
             site_x = middle[lane] if stagger and route == "second_route" else x
             instances[name] = dict(location=[site_x, y], orientation=orient)
+    if not (aggregator and spread == '6' and os.environ.get('IHP_AGG_HOST_REBUILD') == '1'):
+        raise ValueError('unexpected AGG17 screen settings')
+    for port, old_x, new_x in zip((3,4,5), (1014960,1318440,1318440), (835120, 1093640, 1363400)):
+        location = instances[f'port[{port}].store.macro']['location']
+        if round(location[0]*1000) != old_x:
+            raise ValueError('unexpected SRAM origin')
+        location[0] = new_x/1000
     libs = {}
     for speed in ("slow", "typ", "fast"):
         lib, = (directory / "lib").glob(f"{cell}_{speed}_*.lib")

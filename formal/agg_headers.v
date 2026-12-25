@@ -15,7 +15,7 @@ module agg_headers(input wire clk, rst_n, busy, credit,
     wire [4:0] b0;
     wire [7:0] b1, w0, w1, w2, role;
     wire [3:0] b2;
-    port_ctl byte_lane(.clk(clk), .rst_n(rst_n), .busy(busy),
+    port_ctl byte_lane(.clk(clk), .rst_n(rst_n), .busy(busy), .queue_empty(1'b1),
         .role(role), .role_we(1'b1), .wdata(8'h83), .ctl_we(1'b0), .prog_we(1'b0),
         .rx_framed(1'b0), .swap_data(1'b0), .start_here(request[0]), .header_seq(header_seq),
         .header_len_m1(header_len_m1), .o_valid(payload[0]), .o_last(last[0]),

@@ -41,7 +41,7 @@ module port_ctl (
     output wire        push,
     output wire [7:0]  push_data,
     input  wire        push_ready,
-    input  wire        room2,
+    input  wire        room2, queue_empty,
     output wire        mark, commit, rollback,
     // Dispatcher output side (output roles).
     input  wire        o_valid, o_last,
@@ -69,19 +69,27 @@ module port_ctl (
     // Dual-bank staging and atomic swap state.
     reg stage_sel, stage_partial, stage_fault, stage_pend;
     reg [7:0] stage_low, stage_high;
-    reg swap_pending, swap_done;
+    reg swap_pending, swap_done, stop_pending;
+    reg was_busy;
+    // STOP_RX takes ownership of the next byte boundary. Keep ROLE visible
+    // to dispatch until the final raw byte or complete frame has drained.
+    wire ctl_stop = ctl_we && wdata == 8'h08 && !swap_data;
+    wire stop_req = ctl_stop && run && is_in && !eth && !swap_pending;
+    wire stopping = stop_req || stop_pending;
+    wire retired = stop_pending && !busy && !was_busy && command != RUN;
+    wire stop_done = retired && queue_empty;
 
     wire ctl_act_clr = ctl_we && (wdata == 8'h01 || wdata == 8'h02);
     wire ctl_stg_clr = ctl_we && (wdata == 8'h11 || wdata == 8'h12);
     wire ctl_swap    = ctl_we && swap_data;
-    wire ctl_unknown = ctl_we && !(ctl_act_clr || ctl_stg_clr || ctl_swap);
+    wire ctl_unknown = ctl_we && !(ctl_act_clr || ctl_stg_clr || ctl_swap || stop_req);
     wire stage_complete = (bank_ready || stage_pend) && !stage_partial && !stage_fault;
-    wire swap_req = ctl_swap && stage_complete && !swap_pending;
+    wire swap_req = ctl_swap && stage_complete && !swap_pending && !stop_pending;
 
-    wire act_clr_fire  = ctl_act_clr && !busy && !swap_pending;
-    wire stg_clr_fire  = ctl_stg_clr && !swap_pending;
-    wire role_wr_fire  = role_we && !busy && !swap_pending;
-    wire stg_prog_fire = prog_we && stage_sel && !swap_pending && !stage_fault &&
+    wire act_clr_fire  = ctl_act_clr && !busy && !swap_pending && !stop_pending;
+    wire stg_clr_fire  = ctl_stg_clr && !swap_pending && !stop_pending;
+    wire role_wr_fire  = role_we && !busy && !swap_pending && !stopping;
+    wire stg_prog_fire = prog_we && stage_sel && !swap_pending && !stop_pending && !stage_fault &&
                          !act_clr_fire && !stg_clr_fire;
 
     // Active-bank CLEAR does not use `data` in wire_engine; reuse data[1] for stream_clear.
@@ -95,11 +103,11 @@ module port_ctl (
     assign bank_wdata        = {stage_high, stage_low};
     // Swap only when the engine is idle, no RUN is in flight, and no staged word is pending.
     assign bank_swap = swap_pending && !busy && command != RUN && !stage_pend;
-    assign bank_status = {1'b0, rejected, stage_fault, stage_complete,
+    assign bank_status = {stop_pending, rejected, stage_fault, stage_complete,
                           stage_sel, swap_done, swap_pending, active_bank};
 
     // Host writes to active resources land only while the engine is idle and no swap is pending.
-    wire reject_role = role_we && (busy || swap_pending);
+    wire reject_role = role_we && (busy || swap_pending || stopping);
     wire reject_prog = prog_we && (stage_sel
         ? (swap_pending || (stage_partial && stage_pend && !bank_ack))
         : (busy || swap_pending));
@@ -113,9 +121,11 @@ module port_ctl (
             role <= 0;
             rejected <= 0;
         end else begin
-            if (reject_role || reject_prog || reject_ctl)
+            if (reject_role || reject_prog || reject_ctl || (stop_pending && (prog_we || (ctl_we && !ctl_stop))))
                 rejected <= 1;
-            if (role_wr_fire)
+            if (stop_done)
+                role <= 0;
+            else if (role_wr_fire)
                 role <= wdata;
         end
     end
@@ -136,7 +146,10 @@ module port_ctl (
     reg rx_ovf;
 
     // ---- Input roles ----------------------------------------------------
-    reg was_busy;
+    always @(posedge clk) begin
+        if (!rst_n || stop_done) stop_pending <= 0;
+        else if (stop_req) stop_pending <= 1;
+    end
     always @(posedge clk) begin
         if (!rst_n) was_busy <= 1'b0;
         else        was_busy <= busy;
@@ -158,7 +171,8 @@ module port_ctl (
     wire rx_accept  = rx_crc_ok && rx_flow_ok && !rx_is_dup && !rx_ovf;
     // Only an accepted ROLE write or active-bank CLEAR resets framed input;
     // inactive-bank staging and bank swap leave an in-flight chunk intact.
-    wire rx_reset   = role_wr_fire || act_clr_fire;
+    // The was_busy guard lets a terminal C1 commit before partial-frame rollback.
+    wire rx_reset   = role_wr_fire || act_clr_fire || retired;
     wire rx_c1_fire = framed_in && !rx_reset && rx_strobe && (phase == C1);
 
     assign push = framed_in ? (!rx_reset && rx_strobe && phase == PAY) : rx_strobe;
@@ -172,7 +186,7 @@ module port_ctl (
     // the entire chunk on any rejected payload byte. ETH retains its own
     // ready handshake. A pending swap still retires the byte via done_valid.
     wire receive_enabled = is_in && (!eth || room2);
-    assign more = receive_enabled && !swap_pending;
+    assign more = receive_enabled && !swap_pending && !stopping;
     assign rx_ready = is_in && room2;
 
     // ---- First-failure latch: {valid, reason, pc} + TICKS[31:8] --------
@@ -221,7 +235,7 @@ module port_ctl (
     // The engine takes one byte per run. It is free once idle, not already
     // launching on this clock, and not holding for a pending bank swap.
     wire engine_free = run && !busy && command != RUN && !swap_pending && !swap_req;
-    wire start_rx = receive_enabled && engine_free && complete_rx;
+    wire start_rx = receive_enabled && engine_free && complete_rx && !stopping;
     // Dispatch reads o_ready as "free for a new chunk" and as "take this
     // byte". Framed outputs are free only in WAIT, and take bytes in PAY.
     wire raw_ready = byte_out && !framed && engine_free;
@@ -312,7 +326,7 @@ module port_ctl (
             if (bank_swap) begin
                 swap_pending <= 0;
                 swap_done <= 1;
-            end else if (ctl_swap) begin
+            end else if (ctl_swap && !stop_pending) begin
                 if (stage_complete && !swap_pending) begin
                     swap_pending <= 1;
                     swap_done <= 0;
@@ -340,7 +354,7 @@ module port_ctl (
             end
             if (act_clr_fire) begin
                 command <= CLEAR;
-            end else if (prog_we && !stage_sel && !busy && !swap_pending) begin
+            end else if (prog_we && !stage_sel && !busy && !swap_pending && !stop_pending) begin
                 command <= APPEND;
             end else if (start_rx) begin
                 command <= RUN;
@@ -402,7 +416,7 @@ module port_ctl (
             else if (!stage_pend || bank_ack)
                 stage_high <= wdata;
         end
-        if (act_clr_fire || (prog_we && !stage_sel && !busy && !swap_pending)) begin
+        if (act_clr_fire || (prog_we && !stage_sel && !busy && !swap_pending && !stop_pending)) begin
             data <= wdata;
         end else if (start_rx) begin
             // RX images never drive pins or read payload; skip clearing data.
